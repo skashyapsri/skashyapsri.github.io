@@ -6,6 +6,9 @@ import cmLogo from "../assets/credmatrix.svg?url";
 import CreditApp from "../components/CreditApp";
 import AgentRun from "../components/AgentRun";
 import Contact from "../components/Contact";
+import Halo from "../components/Halo";
+import Ask, { type Doc } from "../components/Ask";
+import Unmix from "../components/Unmix";
 import { EMAIL, LINKS, RESUME, ROLES, PROJECTS, PAPERS, STUDIES, EDUCATION, CERTS, OPEN, APPS, REPOS } from "../data/content";
 import { TEACHING, ALT } from "../data/teaching";
 import { P, big, ext } from "../data/photos";
@@ -17,6 +20,22 @@ const ld = {
   worksFor: { "@type": "Organization", name: "Kashyap Tech" }, alumniOf: ["Liverpool John Moores University", "IIIT Bangalore", "Vidyavardhaka College of Engineering"],
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" }, sameAs: [LINKS.linkedin, LINKS.github, LINKS.orcid, LINKS.youtube, LINKS.instagram],
 };
+const docs: Doc[] = [
+  ...ROLES.map((r, i) => ({ title: r.org, kind: `${r.title}, ${r.when}`, text: [r.line, ...r.points, `${r.tags.join(", ")}.`], href: `#role-${i}` })),
+  ...PROJECTS.map((p, i) => ({ title: p.name, kind: `${p.role}, ${p.when}`, text: [p.line, ...p.points, `${p.tags.join(", ")}.`], href: `#client-${i}` })),
+  { title: "North Loop Technologies", kind: "Full-stack engineer, Dec 2020 to Mar 2021", text: ["Corporate banking on ICICI's API suite.", "A mutual fund platform, expense and cash flow tools, and Razorpay and Cashfree payments."], href: "#earlier" },
+  { title: "Retailor", kind: "Client product", text: ["B2B retail on web and mobile.", "Coupons, cashback and payments."], href: "#earlier" },
+  ...PAPERS.map((p) => ({ title: p.title, kind: `${p.kind}, ${p.year}`, text: [p.text, p.venue], href: "#research" })),
+  ...STUDIES.map(([t, w, d]) => ({ title: t, kind: w, text: [d], href: "#research" })),
+  ...TEACHING.map((t) => ({ title: t.title, kind: `${t.at}, ${t.when}`, text: [t.line], href: "#teaching" })),
+  ...[...APPS, ...OPEN].map((o) => ({ title: o.name, kind: "Project", text: [o.text], href: "#projects" })),
+  ...REPOS.flatMap(([g, list]) => list.map(([n, d]) => ({ title: n, kind: `${g}, open source`, text: [d], href: "#projects" }))),
+];
+// Each career bar is drawn to scale. Dates given only as years get soft ends.
+const MON = "JanFebMarAprMayJunJulAugSepOctNovDec", FROM = 2016, TO = 2027, NOW = 2026.97;
+const stamp = (t: string, end: boolean) => { if (t === "now") return NOW; const [m, y] = t.includes(" ") ? t.split(" ") : ["", t]; return m ? +y + (MON.indexOf(m) / 3 + (end ? 1 : 0)) / 12 : +y + (end ? 0.97 : 0); };
+const pct = (y: number) => ((y - FROM) / (TO - FROM)) * 100;
+const span = (when: string) => { const [a, b = a] = when.split(" to "), l = pct(stamp(a, false)); return { style: `left:${l}%;width:${pct(stamp(b, true)) - l}%`, cls: `${b === "now" ? "live" : ""} ${/[A-Z]/.test(a) ? "" : "soft-ends"}` }; };
 const GNSS = `px1125dp_init(&gnss);
 px1125dp_register_callback(
   &gnss, PX1125DP_CB_GGA,
@@ -32,16 +51,12 @@ void position_callback(
 <Base title={title} desc={desc} path="/" ld={ld}>
       <section class="hero"><div class="wrap">
         <div class="hero-text">
-          <h1>I'll take your AI product from idea to live.</h1>
-          <p>I'm Srikrishna. I build it myself or lead your engineers part time. Right now I run engineering for CredMatrix, a credit platform in India, and product and engineering for Savasana AI in New York.</p>
+          <h1><span>I'll take your AI </span><span>product from </span><span>idea to live.</span></h1>
+          <p>I'm Srikrishna, an engineer in Bengaluru. Companies hire me to build their AI product, or to lead the engineers who do. Today I lead engineering at CredMatrix in India, and product and engineering at Savasana AI in New York.</p>
           <div class="acts"><a class="btn gold" href="#contact" data-need="0" data-ev="contact_open_hero">Tell me about your project</a><a class="btn line" href="#work">See my work</a><a class="dl" href={RESUME} download data-ev="resume_hero">Download my resume</a></div>
-          <p class="where">Based in Bengaluru. I work with teams in India and the United States.</p>
+          <p class="where">I work with teams in India and the United States.</p>
         </div>
-        <div class="hero-pic">
-          <Image class="me" src={portrait} alt="Srikrishna S Kashyap" width={402} loading="eager" fetchpriority="high" format="webp" quality={92} />
-          <div class="float f1" aria-hidden="true"><span>Credit score</span><b>76<small>/100</small></b><i><u></u></i><small>Low risk, safe to extend credit</small></div>
-          <div class="float f2" aria-hidden="true"><b>AI drafted 10 follow-ups</b><span>Nothing is sent until you approve</span><em>Approve</em></div>
-        </div>
+        <div class="hero-pic"><Halo client:load /><Image class="me" src={portrait} alt="Srikrishna S Kashyap" width={402} loading="eager" fetchpriority="high" format="webp" quality={92} /></div>
       </div></section>
 
       <section class="facts"><ul class="wrap">
@@ -54,8 +69,8 @@ void position_callback(
       <section id="work" class="case"><div class="wrap">
         <div class="case-head"><div><h2>CredMatrix</h2><p class="meta">Engineering lead since July 2025</p></div>
           <p class="lede">Indian companies sell to each other on credit, often on gut feel. CredMatrix tells a credit team whether to extend it, how much, and why. I lead the engineering behind it.</p></div>
+        <p class="demo-note"><b>Try the product.</b> This is a small working copy of CredMatrix. The companies and figures are invented.</p>
         <CreditApp logo={cmLogo} client:load />
-        <p class="cap">Try the tabs. This is a miniature of the product, with invented companies and figures.</p>
         <div class="built">
           <div><h3>Reports from four kinds of input</h3><p>Pull filings straight from the company registry, upload an Excel file, type the figures in, or combine filings with newer accounts. Each ends in a score, a recommended limit and a PDF.</p></div>
           <div><h3>A model for each sector</h3><p>Manufacturing, trading, agriculture and engineering contractors fail in different ways, so each is scored on its own financial, business, compliance and banking measures.</p></div>
@@ -79,7 +94,12 @@ void position_callback(
             <li><b>Quality tests.</b> A recorded set of questions that blocks a release if answers get worse.</li>
           </ul>
         </div>
-        <div><AgentRun client:load /><p class="cap">Try approving or denying. Recreated for this page with invented data.</p></div>
+        <div><p class="demo-note"><b>Try the assistant.</b> Someone asks it to follow up with quiet customers. It does the work, then waits for a yes. The data is invented.</p><AgentRun client:load /></div>
+      </div></section>
+
+      <section id="ask" class="asking"><div class="wrap">
+        <h2>Ask about my work</h2>
+        <Ask docs={docs} client:visible={{ rootMargin: "600px" }} />
       </div></section>
 
       <section id="hire" class="hire"><div class="wrap">
@@ -91,7 +111,7 @@ void position_callback(
         </div>
       </div></section>
 
-      <section class="past"><div class="wrap">
+      <section id="earlier" class="past"><div class="wrap">
         <h2>Earlier products</h2>
         <div class="shots">
           <figure class="w3"><div class="shot dark"><Image src={P["weddingvia"]} alt="Screens from the WeddingVia mobile app" widths={[500, 900, 1216]} sizes="(max-width:700px) 92vw, 620px" /></div><figcaption><b>WeddingVia.com</b> CTO, 2019 to 2020. Matrimony app and website, with the backend rebuilt as microservices.</figcaption></figure>
@@ -101,7 +121,7 @@ void position_callback(
           <figure class="w2"><div class="shot dark"><Image src={P["retailor"]} alt="Retailor screens: coupon setup and payment" widths={[500, 900]} sizes="(max-width:700px) 92vw, 410px" /></div><figcaption><b>Retailor</b> B2B retail on web and mobile: coupons, cashback and payments.</figcaption></figure>
         </div>
         <h3 class="sub">More Kashyap Tech clients</h3>
-        <div class="clients">{PROJECTS.map((p) => <details name="client"><summary><b>{p.name}</b><span>{p.line}</span></summary><div class="more"><p class="meta">{p.role}, {p.when}</p><ul>{p.points.map((x) => <li>{x}</li>)}</ul><p class="figs">{p.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p><p class="tags">{p.tags.join(", ")}</p></div></details>)}</div>
+        <div class="clients">{PROJECTS.map((p, i) => <details name="client" id={`client-${i}`}><summary><b>{p.name}</b><span>{p.line}</span></summary><div class="more"><p class="meta">{p.role}, {p.when}</p><ul>{p.points.map((x) => <li>{x}</li>)}</ul><p class="figs">{p.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p><p class="tags">{p.tags.join(", ")}</p></div></details>)}</div>
       </div></section>
 
       <section class="ask"><div class="wrap"><h2>Have something like this to build?</h2><a class="btn" href="#contact" data-need="0" data-ev="contact_open_midpage">Tell me about your project</a></div></section>
@@ -120,15 +140,16 @@ void position_callback(
       </div></section>
 
       <section id="career" class="career"><div class="wrap">
-        <h2>Career</h2><p class="lede">Newest first. The first four are current: two clients and the two companies I run. Open any row for details, or <a href={RESUME} download data-ev="resume_career">download my resume (PDF)</a>.</p>
-        <div class="rows">{ROLES.map((r, i) => <details open={i < 2}><summary><span class="when">{r.when}</span><span class="who"><b>{r.org}</b><span>{r.title}, {r.place}</span></span><span class="what">{r.line}</span></summary>
-          <div class="more"><ul>{r.points.map((x) => <li>{x}</li>)}</ul><div>{r.figs && <p class="figs">{r.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p>}<p class="tags">{r.tags.join(", ")}</p>{r.links && <p class="links">{r.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p>}</div></div></details>)}</div>
+        <h2>Career</h2><p class="lede">Ten years, drawn to scale. Gold bars are what I do now: two clients and the two companies I run. Open any row for details, or <a href={RESUME} download data-ev="resume_career">download my resume (PDF)</a>.</p>
+        <div class="rows"><div class="years" aria-hidden="true"><div>{Array.from({ length: TO - FROM }, (_, i) => <span>{FROM + i}</span>)}</div></div>{ROLES.map((r, i) => <details open={i < 1} id={`role-${i}`}><summary><span class="when">{r.when}</span><span class="who"><b>{r.org}</b><span>{r.title}, {r.place}</span></span><span class="bar" aria-hidden="true"><i class={span(r.when).cls} style={span(r.when).style} /></span></summary>
+          <div class="more"><div><p class="what">{r.line}</p><ul>{r.points.map((x) => <li>{x}</li>)}</ul></div><div>{r.figs && <p class="figs">{r.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p>}<p class="tags">{r.tags.join(", ")}</p>{r.links && <p class="links">{r.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p>}</div></div></details>)}</div>
         <div class="strip">{["gbwa-pitch", "mig-road", "print-floor", "hackathon"].map((k) => <button class="ph" data-zoom={big[k]} data-alt={ALT[k]}><Image src={P[k]} alt={ALT[k]} widths={[320, 640]} sizes="(max-width:700px) 66vw, 300px" /><span>{ALT[k]}</span></button>)}</div>
         <div class="edu"><h3 class="sub">Education</h3><ul>{EDUCATION.map(([y, s, d]) => <li><span>{y}</span><b>{s}</b><span>{d}</span></li>)}</ul></div>
       </div></section>
 
       <section id="research" class="research"><div class="wrap">
         <h2>Research</h2><p class="lede">I use statistics and machine learning to pull clear answers out of noisy measurements, from drinking water to the oldest light in the universe.</p>
+        <div class="lab"><div><h3>Unmix the light yourself</h3><p>Pigments in olive oil absorb light on top of each other, so one reading hides several amounts. Set the mix and add noise. The model sees only the white dots, and works out how much of each pigment is there.</p></div><Unmix client:visible={{ rootMargin: "600px" }} /><p class="cap">The curves are invented. The idea is from my olive oil papers: separate the pigments, and never predict a negative amount.</p></div>
         <div class="papers">{PAPERS.map((p) => <article><p class="kind"><b>{p.kind}</b> {p.by}, {p.year}</p><h3>{p.title}</h3><p class="venue">{p.venue}</p><p>{p.text}</p>{p.links.length > 0 && <p class="links">{p.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p>}</article>)}</div>
         <h3 class="sub">Other research and projects</h3>
         <ul class="studies">{STUDIES.map(([t, w, d]) => <li><b>{t}</b><span>{w}</span><p>{d}</p></li>)}</ul>
