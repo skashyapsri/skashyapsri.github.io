@@ -1,0 +1,5 @@
+---
+interface Props { icon: any; title: string; sub?: string; h?: "h1" | "h2" }
+const { icon: Icon, title, sub, h: H = "h2" } = Astro.props;
+---
+<div class="head"><span class="ic"><Icon size={26} /></span><div><H>{title}</H>{sub && <p class="lede">{sub}</p>}<slot /></div></div>

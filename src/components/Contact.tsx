@@ -36,7 +36,7 @@ export default function Contact() {
         <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
         <label>Your message<textarea id="c-text" rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder="What you're building, where it stands, and when you need it" /></label>
         <div className="c-act">
-          <button className="btn gold" type="submit" data-ev="contact_gmail">Send with Gmail</button>
+          <button className="btn" type="submit" data-ev="contact_gmail">Send with Gmail</button>
           <a className="btn line" href={`mailto:${EMAIL}?subject=${q(subject)}&body=${q(body)}`} data-ev="contact_mailapp">Use my mail app</a>
           <button className="btn line" type="button" onClick={() => copy(`To: ${EMAIL}\nSubject: ${subject}\n\n${body}`, "Message")} data-ev="contact_copy_message">Copy message</button>
         </div>
@@ -44,7 +44,7 @@ export default function Contact() {
       <aside>
         <p>Or write to me directly</p>
         <p className="c-mail">{EMAIL}</p>
-        <button className="btn gold" type="button" onClick={() => copy(EMAIL, "Email address")} data-ev="contact_copy_email">Copy email address</button>
+        <button className="btn" type="button" onClick={() => copy(EMAIL, "Email address")} data-ev="contact_copy_email">Copy email address</button>
         <p className="c-said" role="status">{said}</p>
         <a href="https://www.linkedin.com/in/srikrishna-s-kashyap/" target="_blank" rel="noopener" data-ev="contact_linkedin">Message me on LinkedIn</a>
       </aside>

@@ -1,91 +1,81 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createNet, predict, trainStep, type Net, type Point } from "./net";
+import { createNet, predict, score, trainStep, type Net, type Point } from "./net";
 
 /** Pixels per unit of the model's input space. */
 const unit = (w: number) => Math.min(262, w * 0.42);
-const BANDS: [number, number[]][] = [[0.12, [0, 0, 0, 0]], [0.3, [18, 82, 60, 255]], [0.5, [34, 120, 86, 255]], [0.64, [240, 81, 45, 255]], [0.82, [255, 134, 32, 255]], [0.95, [255, 164, 10, 255]], [2, [255, 184, 0, 255]]];
-const DONE = 900;
+const rgb = (el: Element, name: string) => { const n = parseInt(getComputedStyle(el).getPropertyValue(name).trim().slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const READY = 900;
 
-/** Gold points sit around the head, green ones outside. The model has to find the line between them. */
-function startingPoints(): Point[] {
-  const pts: Point[] = [];
-  for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.78 * Math.sqrt((i + 1) / 26); pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, gold: 1 }); }
-  for (let i = 0; i < 46; i++) { const a = i * 2.4 + 0.4, r = i < 20 ? 1.08 : 1.2 + 0.9 * ((i * 0.618) % 1); pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, gold: 0 }); }
-  return pts;
+/** Inside points sit around the head, outside ones circle them. Both drift, so the model never stops learning. */
+function drift(pts: Point[], t: number) {
+  for (let i = 0; i < 26; i++) { const a = i * 2.4 + t * 0.05, r = 0.76 * Math.sqrt((i + 1) / 26); pts[i] = { x: Math.cos(a) * r, y: Math.sin(a) * r, gold: 1 }; }
+  for (let i = 0; i < 46; i++) { const a = i * 2.4 + 0.4 - t * 0.09, r = (i < 22 ? 1.08 : 1.25 + 0.85 * ((i * 0.618) % 1)) + 0.1 * Math.sin(a * 3 + t * 0.8); pts[26 + i] = { x: Math.cos(a) * r, y: Math.sin(a) * r, gold: 0 }; }
 }
 
 export default function Halo() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const net = useRef<Net>(null!), pts = useRef<Point[]>([]), steps = useRef(0), goal = useRef(DONE), raf = useRef(0), visible = useRef(true), still = useRef(false);
+  const net = useRef<Net>(null!), pts = useRef<Point[]>([]), hover = useRef<Point | null>(null), steps = useRef(0), still = useRef(false), once = useRef(() => {});
   const [stat, setStat] = useState({ step: 0, points: 72 });
 
   const draw = useCallback(() => {
     const c = canvas.current;
     if (!c) return;
-    const w = c.clientWidth, h = c.clientHeight, sw = Math.round(w / 2), sh = Math.round(h / 2);
+    const w = c.clientWidth, h = c.clientHeight, sw = Math.round(w * 0.75), sh = Math.round(h * 0.75), U = unit(w);
     if (c.width !== sw || c.height !== sh) { c.width = sw; c.height = sh; }
-    const g = c.getContext("2d")!, n = 56, m = Math.max(2, Math.round((n * h) / w)), field = new Float32Array((n + 1) * (m + 1)), U = unit(w);
-    for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) field[j * (n + 1) + i] = predict(net.current, ((i / n - 0.5) * w) / U, ((j / m) * h - h * 0.46) / U);
-    const img = g.createImageData(sw, sh);
+    const g = c.getContext("2d")!, n = 60, m = Math.max(2, Math.round((n * h) / w)), field = new Float32Array((n + 1) * (m + 1));
+    for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) field[j * (n + 1) + i] = score(net.current, ((i / n - 0.5) * w) / U, ((j / m) * h - h * 0.46) / U);
+    const img = g.createImageData(sw, sh), d = img.data, to = rgb(c, "--halo"), end = rgb(c, "--halo2"), line = rgb(c, "--contour"), px = n / sw, py = m / sh;
     for (let y = 0; y < sh; y++) {
-      const fy = (y / sh) * m, j = Math.min(fy | 0, m - 1), v = fy - j;
+      const fy = y * py, j = Math.min(fy | 0, m - 1), v = fy - j;
       for (let x = 0; x < sw; x++) {
-        const fx = (x / sw) * n, i = Math.min(fx | 0, n - 1), u = fx - i, k = j * (n + 1) + i;
-        const p = (field[k] * (1 - u) + field[k + 1] * u) * (1 - v) + (field[k + n + 1] * (1 - u) + field[k + n + 2] * u) * v;
-        const col = BANDS.find((b) => p < b[0])![1], o = (y * sw + x) * 4;
-        img.data[o] = col[0]; img.data[o + 1] = col[1]; img.data[o + 2] = col[2]; img.data[o + 3] = col[3];
+        const fx = x * px, i = Math.min(fx | 0, n - 1), u = fx - i, k = j * (n + 1) + i;
+        const a = field[k], b = field[k + 1], e = field[k + n + 1], f = field[k + n + 2], top = a + (b - a) * u, bot = e + (f - e) * u;
+        const z = top + (bot - top) * v, gx = (b - a + (f - e - b + a) * v) * px, gy = (bot - top) * py, grad = Math.sqrt(gx * gx + gy * gy) + 1e-4, o = (y * sw + x) * 4;
+        const fill = Math.max(0, Math.min(1, 0.5 + z / grad));
+        // Contour lines, like a map, at even steps of the score outside the shape.
+        const near = Math.abs(z / 1.5 - Math.round(z / 1.5)) * 1.5, ink = z < 0 ? Math.max(0, 1.15 - near / grad) * Math.max(0, 0.75 + z / 16) : 0;
+        const q = Math.min(1, Math.max(0, (x / sw) * 0.7 + (y / sh) * 0.7 - 0.2)); for (let s = 0; s < 3; s++) d[o + s] = fill ? to[s] + (end[s] - to[s]) * q : line[s]; d[o + 3] = 255 * Math.max(fill, Math.min(1, ink));
       }
     }
     g.putImageData(img, 0, 0);
-    for (const p of pts.current) {
-      g.beginPath(); g.arc((p.x * U + w / 2) / 2, (p.y * U + h * 0.46) / 2, p.mine ? 4 : 2.2, 0, 7);
-      g.fillStyle = p.gold ? "#07271d" : "#cfe9dc"; g.fill();
-      if (p.mine) { g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke(); }
-    }
+    g.fillStyle = `rgb(${line})`;
+    for (const p of pts.current) if (!p.gold || p.mine) { g.beginPath(); g.arc((p.x * U + w / 2) * 0.75, (p.y * U + h * 0.46) * 0.75, p.mine ? 4.5 : 2, 0, 7); g.fill(); }
   }, []);
-
-  const loop = useCallback(() => {
-    cancelAnimationFrame(raf.current);
-    const tick = () => {
-      for (let k = 0; k < 4; k++) trainStep(net.current, pts.current);
-      steps.current += 4;
-      draw();
-      setStat({ step: steps.current, points: pts.current.length });
-      if (visible.current && steps.current < goal.current) raf.current = requestAnimationFrame(tick);
-    };
-    if (still.current) {
-      while (steps.current < goal.current) { trainStep(net.current, pts.current); steps.current++; }
-      draw(); setStat({ step: steps.current, points: pts.current.length });
-    } else raf.current = requestAnimationFrame(tick);
-  }, [draw]);
-
-  const restart = useCallback(() => { net.current = createNet(); pts.current = startingPoints(); steps.current = 0; goal.current = DONE; loop(); }, [loop]);
 
   useEffect(() => {
     still.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    restart();
-    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; if (e.isIntersecting && steps.current > 0 && steps.current < goal.current) loop(); });
+    net.current = createNet(); drift(pts.current, 0);
+    let raf = 0, visible = true, frame = 0;
+    const report = () => setStat({ step: steps.current, points: pts.current.length });
+    const learn = (k: number) => { const all = hover.current ? [...pts.current, hover.current, hover.current, hover.current, hover.current] : pts.current; for (let i = 0; i < k; i++) trainStep(net.current, all, steps.current < READY ? 0.025 : 0.012); steps.current += k; };
+    once.current = () => { learn(500); draw(); report(); };
+    const tick = () => {
+      raf = 0;
+      if (!visible) return;
+      // Once it has settled, half the frame rate is enough and saves battery.
+      if (steps.current < READY || hover.current || frame++ % 2 === 0) { if (steps.current > READY) drift(pts.current, (steps.current - READY) / 90); learn(steps.current < READY ? 5 : 3); draw(); if (steps.current % 60 < 5) report(); }
+      raf = requestAnimationFrame(tick);
+    };
+    if (still.current) { learn(READY); draw(); report(); } else raf = requestAnimationFrame(tick);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && !still.current) raf = requestAnimationFrame(tick); });
     const ro = new ResizeObserver(() => draw());
     io.observe(canvas.current!); ro.observe(canvas.current!);
-    return () => { cancelAnimationFrame(raf.current); io.disconnect(); ro.disconnect(); };
-  }, [restart, loop, draw]);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+  }, [draw]);
 
-  /** A new point always disagrees with the model, so the boundary has to move. */
+  const at = (e: React.PointerEvent<HTMLCanvasElement>) => { const r = e.currentTarget.getBoundingClientRect(), U = unit(r.width); return [(e.clientX - r.left - r.width / 2) / U, (e.clientY - r.top - r.height * 0.46) / U]; };
+  /** A dropped point always disagrees with the model, so the shape has to move. */
   const add = (x: number, y: number) => {
     const gold = predict(net.current, x, y) > 0.5 ? 0 : 1;
-    if (pts.current.length > 110) pts.current.splice(pts.current.findIndex((p) => p.mine), 1);
+    if (pts.current.length > 100) pts.current.splice(72, 3);
     for (const [dx, dy] of [[0, 0], [0.05, 0.03], [-0.04, 0.05]]) pts.current.push({ x: x + dx, y: y + dy, gold: gold as 0 | 1, mine: true });
-    goal.current = steps.current + 600;
-    loop();
+    if (still.current) once.current();
   };
 
   return (
     <div className="halo" data-step={stat.step} data-points={stat.points}>
-      <canvas ref={canvas} aria-hidden="true" onPointerDown={(e) => { const r = e.currentTarget.getBoundingClientRect(), U = unit(r.width); add((e.clientX - r.left - r.width / 2) / U, (e.clientY - r.top - r.height * 0.46) / U); }} />
-      <div className="halo-card">
-        <p><b>Live demo.</b> A small neural network is learning to draw the shape behind me. Click the background to change it.</p>
-        <div><button onClick={() => { const a = Math.random() * 6.28, r = 0.95 + Math.random() * 0.35; add(Math.cos(a) * r, Math.sin(a) * r * 0.8); }}>Change it for me</button><button onClick={restart}>Start again</button></div>
-      </div>
+      <canvas ref={canvas} aria-hidden="true" onPointerMove={(e) => { if (e.pointerType === "mouse") { const [x, y] = at(e); hover.current = { x, y, gold: 1 }; } }} onPointerLeave={() => { hover.current = null; }} onClick={(e) => { const [x, y] = at(e as unknown as React.PointerEvent<HTMLCanvasElement>); add(x, y); }} />
+      <p className="halo-note"><b>This shape is a neural network, learning live.</b> <button onClick={() => { const a = Math.random() * 6.28, r = 0.95 + Math.random() * 0.35; add(Math.cos(a) * r, Math.sin(a) * r * 0.8); }}>Reshape it</button></p>
     </div>
   );
 }

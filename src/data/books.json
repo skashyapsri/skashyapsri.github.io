@@ -1,322 +1,1090 @@
 [
 {
-"t": "Ramayana Versus Mahabharata",
-"a": "Devdutt Pattanaik",
-"p": 192
-},
-{
 "t": "God Talks with Arjuna",
 "a": "Paramahansa Yogananda",
-"p": 220
+"y": 1940,
+"r": 5,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9780876120316"
 },
 {
 "t": "The Psychology of Money",
 "a": "Morgan Housel",
-"p": 252
+"y": 2020,
+"r": 5,
+"s": "read",
+"g": [],
+"d": "2021/05/24",
+"c": "isbn/9780857197689"
 },
 {
 "t": "Who Moved My Cheese?",
 "a": "Spencer Johnson",
-"p": 95
-},
-{
-"t": "Fundamental Analysis for Investors",
-"a": "Raghu Palat",
-"p": 192
+"y": 1999,
+"r": 5,
+"s": "read",
+"g": [],
+"d": "2021/01/09",
+"c": "isbn/9780091816971"
 },
 {
 "t": "Start with Why",
 "a": "Simon Sinek",
-"p": 256
-},
-{
-"t": "Shoe Dog",
-"a": "Phil Knight",
-"p": 400
-},
-{
-"t": "One Up On Wall Street",
-"a": "Peter Lynch",
-"p": 304
+"y": 2009,
+"r": 5,
+"s": "read",
+"g": [
+"business",
+"self-help"
+],
+"d": "2020/09/25",
+"c": "isbn/9781591842804"
 },
 {
 "t": "Elon Musk",
 "a": "Ashlee Vance",
-"p": 392
-},
-{
-"t": "21 Lessons for the 21st Century",
-"a": "Yuval Noah Harari",
-"p": 372
+"y": 2015,
+"r": 5,
+"s": "read",
+"g": [
+"biography"
+],
+"d": "2020/09/23",
+"c": "isbn/9780062301239"
 },
 {
 "t": "The One Thing",
 "a": "Gary Keller",
-"p": 240
+"y": 2012,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2020/09/11",
+"c": "isbn/9781885167774"
 },
 {
 "t": "The 5 Love Languages",
 "a": "Gary Chapman",
-"p": 232
-},
-{
-"t": "F.U. Money",
-"a": "Dan Lok",
-"p": 248
+"y": 1990,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2019/12/01",
+"c": "isbn/9780802412706"
 },
 {
 "t": "The Subtle Art of Not Giving a F*ck",
 "a": "Mark Manson",
-"p": 212
+"y": 2016,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2020/08/20",
+"c": "id/8231990"
 },
 {
 "t": "Zero to One",
 "a": "Peter Thiel",
-"p": 195
+"y": 2014,
+"r": 5,
+"s": "read",
+"g": [
+"business"
+],
+"d": "2020/08/15",
+"c": "isbn/9780804139298"
 },
 {
 "t": "The Compound Effect",
 "a": "Darren Hardy",
-"p": 162
+"y": 2010,
+"r": 5,
+"s": "read",
+"g": [
+"self-help",
+"investment",
+"business"
+],
+"d": "2020/01/24",
+"c": "id/7115046"
 },
 {
 "t": "Leadership Strategy and Tactics",
 "a": "Jocko Willink",
-"p": 320
-},
-{
-"t": "The Rudest Book Ever",
-"a": "Shwetabh Gangwar",
-"p": 224
+"y": 2020,
+"r": 5,
+"s": "read",
+"g": [],
+"d": "2020/02/05",
+"c": "id/9380709"
 },
 {
 "t": "The Phoenix Project",
 "a": "Gene Kim",
-"p": 345
+"y": 2013,
+"r": 5,
+"s": "read",
+"g": [],
+"d": "2020/06/10",
+"c": "isbn/9780988262591"
 },
 {
 "t": "Sell or Be Sold",
 "a": "Grant Cardone",
-"p": 256
+"y": 1998,
+"r": 5,
+"s": "read",
+"g": [
+"business"
+],
+"d": "2020/04/30",
+"c": "id/13181453"
 },
 {
 "t": "The 10X Rule",
 "a": "Grant Cardone",
-"p": 240
-},
-{
-"t": "Shyam",
-"a": "Devdutt Pattanaik",
-"p": 304
-},
-{
-"t": "Jaya",
-"a": "Devdutt Pattanaik",
-"p": 349
+"y": 2011,
+"r": 5,
+"s": "read",
+"g": [],
+"d": "2020/03/29",
+"c": "isbn/9780470627600"
 },
 {
 "t": "My Gita",
 "a": "Devdutt Pattanaik",
-"p": 256
+"y": 2015,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2020/01/19",
+"c": "isbn/9788129137708"
 },
 {
 "t": "The Richest Man in Babylon",
 "a": "George S. Clason",
-"p": 194
+"y": 1926,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2020/01/18",
+"c": "isbn/9780451205360"
 },
 {
 "t": "The Power of Habit",
 "a": "Charles Duhigg",
-"p": 375
+"y": 2012,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2019/12/01",
+"c": "isbn/9781400069286"
 },
 {
 "t": "The Four Agreements",
 "a": "Miguel Ruiz",
-"p": 152
-},
-{
-"t": "Value Investing and Behavioral Finance",
-"a": "Parag Parikh",
-"p": 356
-},
-{
-"t": "The 7 Habits of Highly Effective People",
-"a": "Stephen R. Covey",
-"p": 372
-},
-{
-"t": "The Power of Positive Thinking",
-"a": "Norman Vincent Peale",
-"p": 128
+"y": 1997,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2019/12/01",
+"c": "isbn/9781878424501"
 },
 {
 "t": "The Alchemist",
 "a": "Paulo Coelho",
-"p": 197
-},
-{
-"t": "The $100 Startup",
-"a": "Chris Guillebeau",
-"p": 268
+"y": 1993,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2018/09/05",
+"c": "isbn/9780061122415"
 },
 {
 "t": "Stocks To Riches",
 "a": "Parag Parikh",
-"p": 132
-},
-{
-"t": "Romancing The Balance Sheet",
-"a": "Anil Lamba",
-"p": 220
-},
-{
-"t": "Good Strategy Bad Strategy",
-"a": "Richard P. Rumelt",
-"p": 320
-},
-{
-"t": "The Monk Who Sold His Ferrari",
-"a": "Robin S. Sharma",
-"p": 208
+"y": null,
+"r": 5,
+"s": "read",
+"g": [
+"business",
+"investment"
+],
+"d": "2018/09/03",
+"c": "isbn/9780070597716"
 },
 {
 "t": "Rich Dad, Poor Dad",
 "a": "Robert T. Kiyosaki",
-"p": 195
-},
-{
-"t": "The Abc's Of Writing Winning Business Plans",
-"a": "Garrett Sutton",
-"p": 198
-},
-{
-"t": "Start Your Own Corporation",
-"a": "Garrett Sutton",
-"p": 272
-},
-{
-"t": "Loopholes of Real Estate",
-"a": "Garrett Sutton",
-"p": 352
-},
-{
-"t": "How to Use Limited Liability Companies & Limited Partnerships",
-"a": "Garrett Sutton",
-"p": 280
-},
-{
-"t": "The Business of the 21st Century",
-"a": "Robert T. Kiyosaki",
-"p": 117
+"y": 1997,
+"r": 5,
+"s": "read",
+"g": [
+"business",
+"investment"
+],
+"d": "2018/01/14",
+"c": "isbn/9780751532715"
 },
 {
 "t": "Think and Grow Rich",
 "a": "Napoleon Hill",
-"p": 233
-},
-{
-"t": "The Secret",
-"a": "Rhonda Byrne",
-"p": 199
+"y": 1937,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2018/01/03",
+"c": "id/14542536"
 },
 {
 "t": "Sadhguru",
 "a": "Arundhathi Subramaniam",
-"p": 256
-},
-{
-"t": "The Tao of Warren Buffett",
-"a": "buffett-mary-clark-david",
-"p": 220
-},
-{
-"t": "Inner Engineering",
-"a": "Sadhguru",
-"p": 274
+"y": 2010,
+"r": 5,
+"s": "read",
+"g": [
+"biography"
+],
+"d": null,
+"c": "isbn/9780143421122"
 },
 {
 "t": "Miracles Of Your Mind",
 "a": "Joseph Murphy",
-"p": 84
-},
-{
-"t": "Maximize Your Potential Through the Power of Your Subconscious Mind to Create Wealth and Success",
-"a": "Na",
-"p": 225
-},
-{
-"t": "BODY THE GREATEST GADGET / MIND IS YOUR BUSINESS",
-"a": "Sadhguru",
-"p": 170
+"y": 1952,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "id/10553408"
 },
 {
 "t": "Believe in Yourself",
 "a": "Joseph Murphy",
-"p": 73
+"y": 1954,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2017/06/01",
+"c": "id/1730869"
 },
 {
 "t": "Maximize Your Potential Through the Power of Your Subconscious Mind to Overcome Fear and Worry",
 "a": "Joseph Murphy",
-"p": 180
+"y": 2007,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "id/1730880"
 },
 {
 "t": "Wings of Fire",
 "a": "A.P.J. Abdul Kalam",
-"p": 180
+"y": 1999,
+"r": 5,
+"s": "read",
+"g": [
+"biography"
+],
+"d": null,
+"c": "isbn/9788173711466"
 },
 {
-"t": "PSYCHIC PERCEPTION NEW",
-"a": "Joseph Murphy",
-"p": 220
-},
-{
-"t": "Value Investing",
-"a": "Bruce C. Greenwald",
-"p": 311
-},
-{
-"t": "EVERYTHING YOU WANTED TO KNOW ABOUT STOCK MARKET INVESTING",
+"t": "Everything you wanted to know about stock market investing",
 "a": "TV 18 Broadcast Ltd",
-"p": 302
-},
-{
-"t": "Investment Adviser Level 1",
-"a": "National Institute of Securities Markets",
-"p": 344
+"y": 2014,
+"r": 5,
+"s": "read",
+"g": [
+"investment"
+],
+"d": null,
+"c": "isbn/9789380200965"
 },
 {
 "t": "The Power of Your Subconscious Mind",
 "a": "Joseph Murphy",
-"p": 304
+"y": 1963,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2017/06/01",
+"c": "isbn/9780553583182"
 },
 {
-"t": "The Art of Risk",
-"a": "Kayt Sukel",
-"p": 288
+"t": "Ramayana Versus Mahabharata",
+"a": "Devdutt Pattanaik",
+"y": 2018,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2020/01/16",
+"c": ""
 },
 {
-"t": "Mindshift",
-"a": "Barbara Oakley",
-"p": 304
+"t": "Maximize Your Potential Through the Power of Your Subconscious Mind to Create Wealth and Success",
+"a": "Na",
+"y": 2007,
+"r": 5,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": ""
 },
 {
-"t": "Designing Your Life",
-"a": "Bill Burnett",
-"p": 240
+"t": "F.U. Money",
+"a": "Dan Lok",
+"y": 2009,
+"r": 4,
+"s": "read",
+"g": [
+"business",
+"self-help"
+],
+"d": null,
+"c": "isbn/9781599321479"
 },
 {
-"t": "RESTful Web Services",
-"a": "Leonard Richardson",
-"p": 419
+"t": "The Rudest Book Ever",
+"a": "Shwetabh Gangwar",
+"y": 2019,
+"r": 4,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9789388754439"
 },
 {
-"t": "67 Steps Program",
-"a": "Tai Lopez",
-"p": 67
+"t": "Shyam",
+"a": "Devdutt Pattanaik",
+"y": 2018,
+"r": 4,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2020/01/22",
+"c": "isbn/9780670084463"
+},
+{
+"t": "Inner Engineering",
+"a": "Sadhguru",
+"y": 2016,
+"r": 4,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9780143428848"
+},
+{
+"t": "Body, the Greatest Gadget / MIND IS YOUR BUSINESS",
+"a": "Sadhguru",
+"y": 2013,
+"r": 4,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9788184956955"
+},
+{
+"t": "Value Investing",
+"a": "Bruce C. Greenwald",
+"y": 2001,
+"r": 4,
+"s": "read",
+"g": [
+"investment"
+],
+"d": null,
+"c": "isbn/9780471463399"
+},
+{
+"t": "Fundamental Analysis for Investors",
+"a": "Raghu Palat",
+"y": 2010,
+"r": 4,
+"s": "read",
+"g": [
+"investment"
+],
+"d": "2018/04/03",
+"c": ""
+},
+{
+"t": "Psychic Perception",
+"a": "Joseph Murphy",
+"y": 1971,
+"r": 4,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": ""
+},
+{
+"t": "Investment Adviser Level 1",
+"a": "National Institute of Securities Markets",
+"y": 2016,
+"r": 4,
+"s": "read",
+"g": [
+"investment"
+],
+"d": null,
+"c": ""
+},
+{
+"t": "The $100 Startup",
+"a": "Chris Guillebeau",
+"y": 2012,
+"r": 3,
+"s": "read",
+"g": [
+"business",
+"self-help"
+],
+"d": "2018/07/01",
+"c": "isbn/9780307951526"
+},
+{
+"t": "The Secret",
+"a": "Rhonda Byrne",
+"y": 2006,
+"r": 3,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": "2018/01/06",
+"c": "id/845815"
 },
 {
 "t": "Revolution 2020",
 "a": "Chetan Bhagat",
-"p": 296
+"y": 2011,
+"r": 2,
+"s": "read",
+"g": [],
+"d": "2016/01/01",
+"c": "isbn/9788129118806"
+},
+{
+"t": "Shoe Dog",
+"a": "Phil Knight",
+"y": 2016,
+"r": 0,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9781501135910"
+},
+{
+"t": "One Up On Wall Street",
+"a": "Peter Lynch",
+"y": 1988,
+"r": 0,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9780743200400"
+},
+{
+"t": "21 Lessons for the 21st Century",
+"a": "Yuval Noah Harari",
+"y": 2018,
+"r": 0,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9780525512172"
+},
+{
+"t": "Jaya",
+"a": "Devdutt Pattanaik",
+"y": 2010,
+"r": 0,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9780143104254"
+},
+{
+"t": "The 7 Habits of Highly Effective People",
+"a": "Stephen R. Covey",
+"y": 1989,
+"r": 0,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9780743269513"
+},
+{
+"t": "The Power of Positive Thinking",
+"a": "Norman Vincent Peale",
+"y": 1952,
+"r": 0,
+"s": "read",
+"g": [],
+"d": null,
+"c": "isbn/9781416560616"
+},
+{
+"t": "Romancing The Balance Sheet",
+"a": "Anil Lamba",
+"y": 2010,
+"r": 0,
+"s": "read",
+"g": [
+"business"
+],
+"d": null,
+"c": "isbn/9789380200125"
+},
+{
+"t": "Good Strategy Bad Strategy",
+"a": "Richard P. Rumelt",
+"y": 2011,
+"r": 0,
+"s": "read",
+"g": [
+"self-help",
+"business"
+],
+"d": null,
+"c": "id/6954850"
+},
+{
+"t": "The Monk Who Sold His Ferrari",
+"a": "Robin S. Sharma",
+"y": 1996,
+"r": 0,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9780062515674"
+},
+{
+"t": "The Abc's Of Writing Winning Business Plans",
+"a": "Garrett Sutton",
+"y": 2004,
+"r": 0,
+"s": "read",
+"g": [
+"business",
+"investment"
+],
+"d": null,
+"c": "isbn/9780446694155"
+},
+{
+"t": "Start Your Own Corporation",
+"a": "Garrett Sutton",
+"y": 2012,
+"r": 0,
+"s": "read",
+"g": [
+"business",
+"investment"
+],
+"d": null,
+"c": "isbn/9781937832001"
+},
+{
+"t": "Loopholes of Real Estate",
+"a": "Garrett Sutton",
+"y": 2013,
+"r": 0,
+"s": "read",
+"g": [
+"business",
+"investment"
+],
+"d": null,
+"c": "isbn/9781937832223"
+},
+{
+"t": "How to Use Limited Liability Companies & Limited Partnerships",
+"a": "Garrett Sutton",
+"y": 2001,
+"r": 0,
+"s": "read",
+"g": [
+"business"
+],
+"d": null,
+"c": "isbn/9780971354906"
+},
+{
+"t": "The Business of the 21st Century",
+"a": "Robert T. Kiyosaki",
+"y": 2010,
+"r": 0,
+"s": "read",
+"g": [
+"business"
+],
+"d": null,
+"c": "id/14890052"
+},
+{
+"t": "The Art of Risk",
+"a": "Kayt Sukel",
+"y": 2016,
+"r": 0,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9781426214721"
+},
+{
+"t": "Designing Your Life",
+"a": "Bill Burnett",
+"y": 2016,
+"r": 0,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9781784740245"
+},
+{
+"t": "RESTful Web Services",
+"a": "Leonard Richardson",
+"y": 2007,
+"r": 0,
+"s": "read",
+"g": [
+"programming"
+],
+"d": null,
+"c": "isbn/9780596529260"
+},
+{
+"t": "Mindshift",
+"a": "Barbara Oakley",
+"y": 2017,
+"r": 0,
+"s": "read",
+"g": [
+"self-help"
+],
+"d": null,
+"c": ""
+},
+{
+"t": "67 Steps Program",
+"a": "Tai Lopez",
+"y": 2015,
+"r": 0,
+"s": "read",
+"g": [],
+"d": null,
+"c": ""
+},
+{
+"t": "Bhagavad-gita As it is",
+"a": "A.C. Prabhupāda",
+"y": 1968,
+"r": 5,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9789383095452"
+},
+{
+"t": "Entrepreneurship Simplified",
+"a": "Ashok Soota",
+"y": 2016,
+"r": 5,
+"s": "currently-reading",
+"g": [
+"business"
+],
+"d": null,
+"c": "isbn/9780670088959"
+},
+{
+"t": "Learn to Earn",
+"a": "Peter Lynch",
+"y": 1996,
+"r": 5,
+"s": "to-read",
+"g": [
+"investment"
+],
+"d": null,
+"c": "isbn/9780684811635"
+},
+{
+"t": "How to Attract Money",
+"a": "Joseph Murphy",
+"y": 1955,
+"r": 5,
+"s": "currently-reading",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9789562913690"
+},
+{
+"t": "A Game of Thrones",
+"a": "George R.R. Martin",
+"y": 1996,
+"r": 5,
+"s": "currently-reading",
+"g": [
+"fiction"
+],
+"d": null,
+"c": "isbn/9780553588484"
+},
+{
+"t": "The Buddha",
+"a": "Mukunda Rao",
+"y": 2018,
+"r": 5,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9789352644209"
+},
+{
+"t": "Adiyogi",
+"a": "Sadhguru Jaggi Vasudev",
+"y": 2017,
+"r": 5,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": ""
+},
+{
+"t": "The Intelligent Investor",
+"a": "Benjamin Graham",
+"y": 1949,
+"r": 4,
+"s": "currently-reading",
+"g": [
+"investment"
+],
+"d": null,
+"c": "isbn/9780060555665"
+},
+{
+"t": "Beating the Street",
+"a": "Peter Lynch",
+"y": 1992,
+"r": 4,
+"s": "to-read",
+"g": [
+"investment"
+],
+"d": null,
+"c": "isbn/9780671891633"
+},
+{
+"t": "The Principal Upanishads",
+"a": "Sarvepalli Radhakrishnan",
+"y": 1989,
+"r": 4,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "isbn/9788172231248"
+},
+{
+"t": "The Reality of ESP",
+"a": "Russell Targ",
+"y": 2012,
+"r": 4,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "isbn/9780835608848"
+},
+{
+"t": "Mind Reader",
+"a": "Lior Suchard",
+"y": 2012,
+"r": 3,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "id/12936545"
+},
+{
+"t": "Can't Hurt Me",
+"a": "David Goggins",
+"y": 2018,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "id/8305903"
+},
+{
+"t": "Power Speak",
+"a": "Dorothy Leeds",
+"y": 1988,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9781564146847"
+},
+{
+"t": "Sapiens",
+"a": "Yuval Noah Harari",
+"y": 2011,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9780062316097"
+},
+{
+"t": "Homo Deus",
+"a": "Yuval Noah Harari",
+"y": 2015,
+"r": 0,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "isbn/9780062464316"
+},
+{
+"t": "Machine Learning",
+"a": "Tom M. Mitchell",
+"y": 1986,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9780071154673"
+},
+{
+"t": "Pride and Prejudice",
+"a": "Jane Austen",
+"y": 1813,
+"r": 0,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "isbn/9780141439518"
+},
+{
+"t": "The Great Gatsby",
+"a": "F. Scott Fitzgerald",
+"y": 1925,
+"r": 0,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "isbn/9780743273565"
+},
+{
+"t": "To Kill a Mockingbird",
+"a": "Harper Lee",
+"y": 1960,
+"r": 0,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "isbn/9780061120084"
+},
+{
+"t": "Atlas Shrugged",
+"a": "Ayn Rand",
+"y": 1957,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9780452011878"
+},
+{
+"t": "Life's Amazing Secrets",
+"a": "Gaur Gopal Das",
+"y": 2018,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9780143442295"
+},
+{
+"t": "Rich Dad's Guide to Investing",
+"a": "Robert T. Kiyosaki",
+"y": 2000,
+"r": 0,
+"s": "currently-reading",
+"g": [
+"investment",
+"business"
+],
+"d": null,
+"c": "isbn/9780446677462"
+},
+{
+"t": "The Tao of Warren Buffett",
+"a": "Mary Buffett",
+"y": 2006,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "isbn/9781416541325"
+},
+{
+"t": "Value Investing and Behavioral Finance",
+"a": "Parag Parikh",
+"y": 2017,
+"r": 0,
+"s": "currently-reading",
+"g": [],
+"d": null,
+"c": "id/11107314"
+},
+{
+"t": "How to Win Friends & Influence People",
+"a": "Dale Carnegie",
+"y": 1936,
+"r": 0,
+"s": "currently-reading",
+"g": [
+"self-help"
+],
+"d": null,
+"c": "isbn/9780671027032"
+},
+{
+"t": "The 4-Hour Workweek",
+"a": "Timothy Ferriss",
+"y": 2007,
+"r": 0,
+"s": "currently-reading",
+"g": [
+"self-help",
+"business"
+],
+"d": null,
+"c": "isbn/9780307353139"
+},
+{
+"t": "The ABC's Of Getting Out Of Debt",
+"a": "Garrett Sutton",
+"y": 2004,
+"r": 0,
+"s": "to-read",
+"g": [
+"business",
+"investment"
+],
+"d": null,
+"c": "isbn/9780446694094"
+},
+{
+"t": "How to Buy & Sell a Business",
+"a": "Garrett Sutton",
+"y": 2003,
+"r": 0,
+"s": "to-read",
+"g": [
+"business",
+"investment"
+],
+"d": null,
+"c": "isbn/9780446691345"
+},
+{
+"t": "Rich Dad's Cashflow Quadrant",
+"a": "Robert T. Kiyosaki",
+"y": 2012,
+"r": 0,
+"s": "to-read",
+"g": [
+"investment",
+"business"
+],
+"d": null,
+"c": "isbn/9780446677479"
+},
+{
+"t": "Manwatching",
+"a": "Desmond Morris",
+"y": 1977,
+"r": 0,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": "id/8288333"
+},
+{
+"t": "Sita",
+"a": "Devdutt Pattanaik",
+"y": 2013,
+"r": 0,
+"s": "to-read",
+"g": [],
+"d": null,
+"c": ""
+},
+{
+"t": "The Circle of Fire",
+"a": "Miguel Ruiz",
+"y": 2013,
+"r": 0,
+"s": "currently-reading",
+"g": [
+"self-help"
+],
+"d": null,
+"c": ""
 }
 ]

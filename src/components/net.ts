@@ -12,7 +12,8 @@ export function createNet(): Net {
   return { w, b, mw: f(NW), vw: f(NW), mb: f(NB), vb: f(NB), t: 0 };
 }
 
-export function predict({ w, b }: Net, x: number, y: number): number {
+/** The raw score: above zero is inside the shape, below zero is outside. */
+export function score({ w, b }: Net, x: number, y: number): number {
   for (let i = 0; i < H; i++) h1[i] = Math.tanh(w[i * 2] * x + w[i * 2 + 1] * y + b[i]);
   let o = b[2 * H];
   for (let j = 0; j < H; j++) {
@@ -21,8 +22,9 @@ export function predict({ w, b }: Net, x: number, y: number): number {
     h2[j] = Math.tanh(s);
     o += w[B + j] * h2[j];
   }
-  return 1 / (1 + Math.exp(-o));
+  return o;
 }
+export const predict = (net: Net, x: number, y: number) => 1 / (1 + Math.exp(-score(net, x, y)));
 
 /** One full pass over the points. Returns the average cross-entropy before the update. */
 export function trainStep(net: Net, pts: Point[], rate = 0.025): number {

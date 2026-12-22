@@ -1,6 +1,7 @@
 ---
-import "../styles/global.css";
-import "../styles/theme.css";
+import "../styles/site.css";
+import "../styles/demos.css";
+import { Menu, Moon, Sun } from "@lucide/astro";
 import font from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import Mark from "../components/Mark.astro";
 import { LINKS, RESUME } from "../data/content";
@@ -18,10 +19,11 @@ const nav = [["Work", "/#work"], ["Projects", "/#projects"], ["Career", "/#caree
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={desc} />
+    <script is:inline>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#0b3b2d" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} />
     <meta property="og:url" content={url} /><meta property="og:image" content="https://skashyapsri.github.io/og.png" /><meta name="twitter:card" content="summary_large_image" />
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
@@ -32,8 +34,8 @@ const nav = [["Work", "/#work"], ["Projects", "/#projects"], ["Career", "/#caree
     <a class="skip" href="#main">Skip to content</a>
     <header class="top"><div class="wrap">
       <a class="brand" href="/"><Mark size={38} /><span>Srikrishna S Kashyap</span></a>
-      <nav aria-label="Sections">{nav.map(([n, u]) => <a href={u} aria-current={u === path ? "page" : undefined}>{n}</a>)}</nav>
-      <a class="btn" href="/#contact" data-ev="contact_open_header">Email me</a>
+      <nav id="menu" popover aria-label="Sections">{nav.map(([n, u]) => <a href={u} aria-current={u === path ? "page" : undefined}>{n}</a>)}<a class="only-phone" href="/#contact" data-ev="contact_open_menu">Email me</a></nav>
+      <div class="top-r"><button id="theme" class="round" aria-label="Switch between light and dark"><Moon size={19} class="moon" /><Sun size={19} class="sun" /></button><a class="btn" href="/#contact" data-ev="contact_open_header">Email me</a><button class="round burger" popovertarget="menu" aria-label="Menu"><Menu size={21} /></button></div>
     </div></header>
 
     <main id="main">
@@ -41,7 +43,7 @@ const nav = [["Work", "/#work"], ["Projects", "/#projects"], ["Career", "/#caree
     </main>
     <footer><div class="wrap"><span>Srikrishna S Kashyap, Bengaluru, India</span><nav aria-label="Profiles"><a href={RESUME} download data-ev="resume_footer">Resume (PDF)</a><a href={LINKS.linkedin} {...ext("http")}>LinkedIn</a><a href={LINKS.github} {...ext("http")}>GitHub</a><a href={LINKS.orcid} {...ext("http")}>ORCID</a><a href={LINKS.youtube} {...ext("http")}>YouTube</a><a href={LINKS.instagram} {...ext("http")}>Instagram</a></nav></div></footer>
 
-    <dialog id="zoom" aria-label="Photo or video"><div id="zoom-body"></div><form method="dialog"><button class="btn gold">Close</button></form></dialog>
+    <dialog id="zoom" aria-label="Photo or video"><div id="zoom-body"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
     <script>
       const zoom = document.getElementById("zoom") as HTMLDialogElement, body = document.getElementById("zoom-body")!;
       const track = (name: string, p: object) => (window as any).gtag?.("event", name, p);
@@ -55,7 +57,14 @@ const nav = [["Work", "/#work"], ["Projects", "/#projects"], ["Career", "/#caree
         if (ev) track(ev.dataset.ev!, { label: ev.textContent?.trim().slice(0, 80) });
         else if (a?.host && a.host !== location.host) track("outbound_link", { url: a.href });
       });
-      if (matchMedia("(max-width:820px)").matches) document.querySelectorAll<HTMLDetailsElement>(".cert-cols details,.rows details").forEach((d) => (d.open = false));
+      document.getElementById("theme")!.addEventListener("click", () => { const r = document.documentElement, t = r.dataset.theme === "dark" ? "light" : "dark"; r.dataset.theme = t; localStorage.setItem("theme", t); track("theme", { label: t }); });
+      // Close the phone menu on a choice, and mark the section being read.
+      const menu = document.getElementById("menu")!, links = [...menu.querySelectorAll<HTMLAnchorElement>("a")];
+      menu.addEventListener("click", (e) => { if ((e.target as Element).closest("a") && menu.matches(":popover-open")) menu.hidePopover(); });
+      const here = links.filter((a) => a.pathname === location.pathname && a.hash && !a.className).map((a) => [a, document.querySelector<HTMLElement>(a.hash)!] as const).filter(([, el]) => el);
+      const spot = () => { let on: HTMLAnchorElement | undefined; here.forEach(([a, el]) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.35 && r.bottom > 80) on = a; }); here.forEach(([a]) => a.classList.toggle("on", a === on)); };
+      addEventListener("scroll", spot, { passive: true }); spot();
+      if (matchMedia("(max-width:820px)").matches) document.querySelectorAll<HTMLDetailsElement>(".cert-cols details").forEach((d) => (d.open = false));
       // A link to a closed row opens it.
       const reveal = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d instanceof HTMLDetailsElement) d.open = true; };
       addEventListener("hashchange", reveal); reveal();
@@ -68,7 +77,7 @@ const nav = [["Work", "/#work"], ["Projects", "/#projects"], ["Career", "/#caree
           const tick = (t: number) => { const k = Math.min(1, (t - t0) / 1100), v = Math.round(end * (1 - (1 - k) ** 3)); el.textContent = k < 1 ? full.replace(m[0], v.toLocaleString("en-US")) : full; if (k < 1) requestAnimationFrame(tick); };
           requestAnimationFrame(tick);
         }), { threshold: 0.6 });
-        document.querySelectorAll(".facts b").forEach((b) => io.observe(b));
+        document.querySelectorAll(".facts .tiles b").forEach((b) => io.observe(b));
       }
       document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => d.open && track("open_details", { label: d.querySelector("b,summary")?.textContent?.slice(0, 80) })));
     </script>

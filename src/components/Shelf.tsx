@@ -1,38 +1,37 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import books from "../data/books.json";
-import { useFigure } from "./Fig";
 
-const COLORS = ["#0E4B3A", "#FFB800", "#101614", "#7FB59F", "#C8501E", "#fff", "#2F7A62"];
-let x = 0;
-const SPINES = books.map((b, i) => {
-  const w = 9 + Math.min(b.p, 900) / 26;
-  const s = { ...b, x, w, h: 118 + ((i * 37) % 62), c: COLORS[(((i + 3) * 7919) % 104729 >> 3) % COLORS.length] };
-  x += w + 1.5;
-  return s;
-});
-const TOTAL = x;
+type Book = (typeof books)[number];
+const has = (g: string) => (b: Book) => (b.g as string[]).includes(g);
+const VIEWS: [string, (b: Book) => boolean][] = [
+  ["All", () => true], ["Five stars", (b) => b.r === 5], ["Read", (b) => b.s === "read"], ["Reading now", (b) => b.s === "currently-reading"], ["Up next", (b) => b.s === "to-read"],
+  ["Self-help", has("self-help")], ["Business", has("business")], ["Investment", has("investment")], ["Biography", has("biography")],
+];
+const rated = books.filter((b) => b.r > 0);
+const STATS = [[books.length, "books on the shelf"], [books.filter((b) => b.s === "read").length, "read so far"], [books.filter((b) => b.r === 5).length, "rated five stars"], [(rated.reduce((a, b) => a + b.r, 0) / rated.length).toFixed(1), "average rating"]];
+const PAGE = 18;
 
-/** Every book is drawn as wide as it is long. */
+function Cover({ b }: { b: Book }) {
+  const [bad, setBad] = useState(!b.c);
+  return bad ? <span className="no-cover"><b>{b.t}</b><span>{b.a}</span></span>
+    : <img src={`https://covers.openlibrary.org/b/${b.c}-L.jpg`} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setBad(true)} onLoad={(e) => e.currentTarget.naturalWidth < 20 && setBad(true)} />;
+}
+
 export default function Shelf() {
-  const { ref, on, t } = useFigure(0.3);
-  const [pick, setPick] = useState<number | null>(null);
+  const [view, setView] = useState(0), [all, setAll] = useState(false), reduce = useReducedMotion();
+  const list = books.filter(VIEWS[view][1]), shown = all ? list : list.slice(0, PAGE);
   return (
-    <div ref={ref} data-fig>
-      <svg viewBox={`0 0 ${TOTAL} 206`} role="img" aria-label={`A shelf of ${books.length} books. The titles are listed below.`} onPointerLeave={() => setPick(null)}>
-        {SPINES.map((s, i) => (
-          <g key={s.t} onPointerEnter={() => setPick(i)} onPointerDown={() => setPick(i)}>
-            <rect x={s.x} y="0" width={s.w + 1.5} height="198" fill="transparent" />
-            <motion.g initial={{ y: 40, opacity: 0 }} animate={on ? { y: pick === i ? -12 : 0, opacity: 1 } : {}} transition={pick === null ? t(0.5, i * 0.012) : t(0.18)}>
-              <rect x={s.x} y={198 - s.h} width={s.w} height={s.h} rx="1.5" fill={s.c} />
-              <rect x={s.x} y={198 - s.h + 14} width={s.w} height="3" fill={s.c === "#fff" ? "#C8501E" : "#fff"} opacity="0.75" />
-            </motion.g>
-          </g>
-        ))}
-        <rect x="0" y="198" width={TOTAL} height="6" fill="#101614" />
-      </svg>
-      <p className="shelf-title" aria-hidden="true">{pick === null ? <span className="soft">Pick a spine to see its title.</span> : <><b>{SPINES[pick].t}</b><br />{SPINES[pick].a}</>}</p>
-      <details><summary>List all {books.length} titles</summary><ul>{books.map((b) => <li key={b.t}>{b.t}, {b.a}</li>)}</ul></details>
+    <div className="shelf">
+      <ul className="tiles">{STATS.map(([n, l]) => <li key={l}><b>{n}</b><span>{l}</span></li>)}</ul>
+      <div className="filters" role="group" aria-label="Filter books">{VIEWS.map(([n, f], i) => <button key={n} aria-pressed={view === i} onClick={() => { setView(i); setAll(false); }} data-ev="book_filter">{n} <span>{books.filter(f).length}</span></button>)}</div>
+      <ul className="covers"><AnimatePresence mode="popLayout" initial={false}>{shown.map((b, i) => (
+        <motion.li key={b.t + b.a} layout={!reduce} initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : (i % PAGE) * 0.018 }}>
+          <div className="cover"><Cover b={b} />{b.r > 0 && <span className="stars" aria-label={`Rated ${b.r} of 5`}>{b.r}/5</span>}</div>
+          <b>{b.t}</b><span>{b.a}</span>
+        </motion.li>))}</AnimatePresence></ul>
+      {list.length > PAGE && <button className="btn line" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${list.length} books`}</button>}
+      <p className="cap">Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>.</p>
     </div>
   );
 }
