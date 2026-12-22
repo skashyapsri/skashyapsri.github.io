@@ -88,7 +88,7 @@ const ld = {
               </ul>
               <p><a href="https://credmatrix.ai">credmatrix.ai</a></p>
             </div>
-            <figure><CreditFigure client:visible /><figcaption class="fig-cap small soft">Pick a factor to see the document behind it. The company and figures are invented.</figcaption></figure>
+            <figure><CreditFigure client:visible={{ rootMargin: "800px" }} /><figcaption class="fig-cap small soft">Pick a factor to see the document behind it. The company and figures are invented.</figcaption></figure>
           </article>
           <article class="job flip">
             <div class="job-copy">
@@ -101,7 +101,7 @@ const ld = {
                 <li>Roadmap, experiments and releases across product and engineering</li>
               </ul>
             </div>
-            <figure><VoiceFigure client:visible /><figcaption class="fig-cap small soft">The same announcement in three voices. Sample text, written for this page.</figcaption></figure>
+            <figure><VoiceFigure client:visible={{ rootMargin: "800px" }} /><figcaption class="fig-cap small soft">The same announcement in three voices. Sample text, written for this page.</figcaption></figure>
           </article>
         </div>
         <div class="clients">
@@ -114,7 +114,7 @@ const ld = {
         <div class="wrap">
           <div class="head"><h2>Research</h2><p class="lead soft">Four papers on one problem: pulling a clear answer out of a noisy measurement. The drawings are schematic. The numbers come from the papers.</p></div>
           <article class="feature">
-            <div class="wide"><Spectrum client:visible /></div><div class="narrow"><Spectrum narrow client:visible /></div>
+            <div class="wide"><Spectrum client:visible={{ rootMargin: "800px" }} /></div><div class="narrow"><Spectrum narrow client:visible={{ rootMargin: "800px" }} /></div>
             <div class="feature-copy">
               <div><h3>{PAPERS.cmb.title}</h3><p class="soft" style="margin-top:10px">Sole author. arXiv preprint, 2024.</p></div>
               <div>
@@ -124,9 +124,9 @@ const ld = {
             </div>
           </article>
           <div class="papers">
-            <article class="paper"><Copper client:visible /><h3>{PAPERS.copper.title}</h3><p>A portable optical sensor for copper in drinking water. We compared 30 regression models on 97 samples. The best, Extra Trees, reached a mean R² of 0.9998.</p><div><p class="small soft">Co-author. International Journal of Environmental Analytical Chemistry, 2026.</p><p class="links"><a href={doi(PAPERS.copper.doi)}>Read the copper paper</a></p></div></article>
-            <article class="paper"><Voltammogram client:visible /><h3>{PAPERS.lead.title}</h3><p>A low-cost device that measures lead in water on site, with a touchscreen and no lab bench. Its response is almost perfectly linear, with an R² of 0.9999.</p><div><p class="small soft">Co-author. IEEE CISCON, 2026.</p><p class="links"><a href={doi(PAPERS.lead.doi)}>Read the lead paper</a></p></div></article>
-            <article class="paper"><Pigments client:visible /><h3>{PAPERS.olive.title}</h3><p>Separates the pigments in extra virgin olive oil from one absorption spectrum. Every method rebuilt the spectrum with an R² above 0.99.</p><div><p class="small soft">First author. Springer CCIS, 2026. Presented at MIND 2024.</p><p class="links"><a href={doi(PAPERS.olive.doi)}>Read the olive oil paper</a></p></div></article>
+            <article class="paper"><Copper client:visible={{ rootMargin: "800px" }} /><h3>{PAPERS.copper.title}</h3><p>A portable optical sensor for copper in drinking water. We compared 30 regression models on 97 samples. The best, Extra Trees, reached a mean R² of 0.9998.</p><div><p class="small soft">Co-author. International Journal of Environmental Analytical Chemistry, 2026.</p><p class="links"><a href={doi(PAPERS.copper.doi)}>Read the copper paper</a></p></div></article>
+            <article class="paper"><Voltammogram client:visible={{ rootMargin: "800px" }} /><h3>{PAPERS.lead.title}</h3><p>A low-cost device that measures lead in water on site, with a touchscreen and no lab bench. Its response is almost perfectly linear, with an R² of 0.9999.</p><div><p class="small soft">Co-author. IEEE CISCON, 2026.</p><p class="links"><a href={doi(PAPERS.lead.doi)}>Read the lead paper</a></p></div></article>
+            <article class="paper"><Pigments client:visible={{ rootMargin: "800px" }} /><h3>{PAPERS.olive.title}</h3><p>Separates the pigments in extra virgin olive oil from one absorption spectrum. Every method rebuilt the spectrum with an R² above 0.99.</p><div><p class="small soft">First author. Springer CCIS, 2026. Presented at MIND 2024.</p><p class="links"><a href={doi(PAPERS.olive.doi)}>Read the olive oil paper</a></p></div></article>
           </div>
           <div class="also">
             <div><h3>Master's dissertation</h3><p class="soft">Forecasting solar irradiance from NASA satellite data with an adversarial sparse transformer, at Liverpool John Moores University.</p></div>
@@ -153,7 +153,7 @@ const ld = {
       <section id="background" class="wrap" style="padding-top:0">
         <div class="head"><h2>Ten years, mostly as the technical lead</h2></div>
         <div class="key small"><span><i style="background:var(--blue)"></i>Current</span><span><i style="background:#9db3cd"></i>Past</span><span><i style="background:var(--glow)"></i>Study</span></div>
-        <Track client:visible />
+        <Track client:visible={{ rootMargin: "800px" }} />
         <div class="teach">
           <div><h3>Space, first</h3><p>In early 2017 I was a trainee at the ISRO Satellite Centre, where I built a generator for profile orbit target files. I finished that project on 4 February. Eleven days later, ISRO launched 104 satellites on one rocket.</p></div>
           <div><h3>Teaching</h3><p>I've run workshops on cloud RAG and the mathematics of machine learning at Vidyavardhaka College of Engineering, headed the AI wing of its Google Developer Student Club, and mentored teams at NASA Space Apps in 2017.</p></div>
@@ -166,18 +166,18 @@ const ld = {
             <div>
               <h2>Seven instruments</h2>
               <p class="lead" style="margin-top:18px">I've played piano since 2008 and picked up six more since. Pluck a string: each one is a note of the scale, from Sa to Ni.</p>
-              <Strings client:visible />
+              <Strings client:visible={{ rootMargin: "800px" }} />
               <p class="links" style="margin-top:20px"><a href={LINKS.album}>Hear my album, Hope in Harmony</a><a href={LINKS.youtube}>YouTube</a><a href={LINKS.instagram}>Instagram</a></p>
             </div>
             <figure class="photo"><Image src={mridangam} alt="Srikrishna seated on stage, playing the mridangam." widths={[480, 800, 1000]} sizes="(max-width:900px) 92vw, 38vw" /><figcaption class="fig-cap small">On the mridangam, a South Indian drum.</figcaption></figure>
           </div>
-          <div class="shelf"><h3>Books I've read, drawn as thick as they are long</h3><Shelf client:visible /></div>
+          <div class="shelf"><h3>Books I've read, drawn as thick as they are long</h3><Shelf client:visible={{ rootMargin: "800px" }} /></div>
         </div>
       </section>
     </main>
 
     <footer class="contact" id="contact">
-      <div class="contact-sky" aria-hidden="true"><SkyMap client:visible /></div>
+      <div class="contact-sky" aria-hidden="true"><SkyMap client:visible={{ rootMargin: "800px" }} /></div>
       <div class="wrap" style="padding-top:clamp(72px,10vw,150px)">
         <h2>Tell me what you're building.</h2>
         <p class="lead">A few lines are enough: the problem, where it stands, and when you need it.</p>
