@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 // Invented absorption curves with peaks roughly where these pigments absorb.
 const N = 76, NM = Array.from({ length: N }, (_, i) => 400 + i * 4);
 const PIGMENTS = [
-  { name: "Chlorophyll", color: "#10b981", peaks: [[432, 15, 1], [662, 11, 0.72], [616, 14, 0.14]] },
-  { name: "Pheophytin", color: "#f43f5e", peaks: [[410, 13, 1], [506, 11, 0.16], [668, 10, 0.5]] },
-  { name: "Carotenoid", color: "#f59e0b", peaks: [[448, 17, 0.9], [478, 13, 0.82], [424, 13, 0.5]] },
+  { name: "Chlorophyll", color: "#3f9b6c", peaks: [[432, 15, 1], [662, 11, 0.72], [616, 14, 0.14]] },
+  { name: "Pheophytin", color: "#e0533d", peaks: [[410, 13, 1], [506, 11, 0.16], [668, 10, 0.5]] },
+  { name: "Carotenoid", color: "#f0b429", peaks: [[448, 17, 0.9], [478, 13, 0.82], [424, 13, 0.5]] },
 ].map((p) => ({ ...p, curve: NM.map((x) => p.peaks.reduce((s, [c, w, h]) => s + h * Math.exp(-((x - c) ** 2) / (2 * w * w)), 0)) }));
 const NOISE = Array.from({ length: N }, (_, i) => Math.sin(i * 127.1) * 0.6 + Math.sin(i * 311.7) * 0.4);
 

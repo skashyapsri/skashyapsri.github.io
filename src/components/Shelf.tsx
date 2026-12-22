@@ -23,7 +23,7 @@ export default function Shelf() {
   const list = books.filter(VIEWS[view][1]), shown = all ? list : list.slice(0, PAGE);
   return (
     <div className="shelf">
-      <ul className="tiles">{STATS.map(([n, l]) => <li key={l}><b>{n}</b><span>{l}</span></li>)}</ul>
+      <ul className="nums">{STATS.map(([n, l]) => <li key={l}><b>{n}</b><span>{l}</span></li>)}</ul>
       <div className="filters" role="group" aria-label="Filter books">{VIEWS.map(([n, f], i) => <button key={n} aria-pressed={view === i} onClick={() => { setView(i); setAll(false); }} data-ev="book_filter">{n} <span>{books.filter(f).length}</span></button>)}</div>
       <ul className="covers"><AnimatePresence mode="popLayout" initial={false}>{shown.map((b, i) => (
         <motion.li key={b.t + b.a} layout={!reduce} initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : (i % PAGE) * 0.018 }}>

@@ -125,3 +125,23 @@ export const REPOS: [string, [string, string, string][]][] = [
   ["Teaching material", [["Applied mathematics for engineers", "Session notebooks and slides", gh("Applied-Mathematics-for-Engineers")], ["Cloud RAG workshop", "Notebook and slides", gh("Cloud-RAG")], ["MEAN course", "Exercises and project ideas for web development", gh("MEAN")]]],
   ["Web and tools", [["AgriScrapper", "Browser extension that collects crop market prices", gh("AgriScrapper")], ["Result scraper", "Fetches university exam results", gh("resultScraper")], ["College website", "For a government college in Bengaluru", gh("GFGCMB")]]],
 ];
+
+/** Work shown in the project explorer. `pic` is the photo key; without one, the figures take its place. */
+export type Shown = { id: string; name: string; role: string; when: string; line: string; points: string[]; figs?: Fig[]; tags: string[]; links?: Link[]; pic?: string; fit?: string; alt?: string };
+const role = (org: string, id: string, name: string, more: Partial<Shown>): Shown => { const r = ROLES.find((x) => x.org === org)!; return { id, name, role: r.title, when: r.when, line: r.line, points: r.points, figs: r.figs, tags: r.tags, links: r.links, ...more }; };
+const client = (name: string, id: string): Shown => ({ id, ...PROJECTS.find((x) => x.name === name)! });
+const app = (img: string, id: string, fit: string): Shown => { const a = APPS.find((x) => x.img === img)!; return { id, name: a.name, role: "Designer and developer", when: "", line: a.text, points: [], tags: [], links: a.link ? [["Open it", a.link]] : undefined, pic: img, fit, alt: a.alt }; };
+export const SHOWN: [string, Shown[]][] = [
+  ["Startups I led", [
+    role("WeddingVia.com", "weddingvia", "WeddingVia", { pic: "weddingvia", fit: "dark", alt: "Screens from the WeddingVia mobile app" }),
+    role("DriveGuard Intelligence", "driveguard", "DriveGuard Intelligence", { pic: "driveguard", alt: "DriveGuard app showing a driving score" }),
+    role("AdverSize", "adversize", "AdverSize", { pic: "mig-billboard", fit: "fill", alt: "A floodlit MiG-35 billboard in Bengaluru" }),
+  ]],
+  ["Client products", [
+    { id: "northloop", name: "North Loop Technologies", role: "Full-stack engineer", when: "Dec 2020 to Mar 2021", line: "Corporate banking for businesses, built on ICICI's API suite.", points: ["Mutual fund platform", "Expense and cash flow tools", "Razorpay and Cashfree payments"], figs: [["₹50 crore+", "in transactions"]], tags: [], pic: "northloop", fit: "dark", alt: "North Loop screens: document upload, mutual funds and bank linking" },
+    role("Hemista", "hemista", "Hemista", {}), client("Digivaxc", "digivaxc"), client("CoachList", "coachlist"), client("BlueQueue", "bluequeue"),
+    { id: "retailor", name: "Retailor", role: "Kashyap Tech client", when: "", line: "Business-to-business retail on web and mobile.", points: ["Coupons and cashback", "Checkout and payments"], tags: [], pic: "retailor", fit: "dark", alt: "Retailor screens: coupon setup and payment" },
+    client("Innade", "innade"), client("LIM Lessons", "lim-lessons"),
+  ]],
+  ["Tools for industry and science", [app("app-ram", "ram-tech", "top"), app("app-areca", "areca", ""), app("app-chrom", "chromium", "")]],
+];

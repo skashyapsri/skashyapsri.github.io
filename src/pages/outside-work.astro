@@ -3,47 +3,36 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Strings from "../components/Strings";
 import Shelf from "../components/Shelf";
-import Head from "../components/Head.astro";
-import { BookOpen, Gamepad2, Music } from "@lucide/astro";
 import { LINKS, INSTRUMENTS, TRACKS, VIDEOS, INSTA, FUN } from "../data/content";
 import { ALT } from "../data/teaching";
 import { P, big, ext } from "../data/photos";
 ---
-<Base title="Outside work: Srikrishna S Kashyap" desc="Hobby projects, music and books: Svara Lens, Kashi Yatra, the album Hope in Harmony, and a shelf of books." path="/outside-work/">
-      <section class="own hobby"><div class="wrap">
-        <Head icon={Gamepad2} title="Outside work" h="h1"><p class="lede">Things I make and play for myself. <a href="#music">Music</a> and <a href="#books">books</a> are further down, and <a href="/">my client work is over here</a>.</p></Head>
-        <article class="proj svara">
-          <div class="p-text"><h2>Svara Lens</h2><p class="meta">Browser app for learning Indian classical music by ear, 2026</p>
-            <p>Give it a recording and it follows the melody, finds the key note, names the raga, and shows every note on a guitar, veena or violin neck. Then it teaches you the piece phrase by phrase and scores your playing.</p>
-            <ul class="ticks"><li>Matches against 220 Carnatic and Hindustani ragas</li><li>Five instruments, each with its own tuning</li><li>All the audio work happens in your browser, so nothing is uploaded</li></ul>
-            <p class="links"><button class="btn" data-yt="gSKyEFNaucQ" data-ev="play_svara">Watch the demo</button><a class="btn line" href="/#contact" data-need="4" data-ev="contact_open_svara">Ask to try it</a></p></div>
-          <div class="p-pics"><Image src={P["svara-fret"]} alt="Svara Lens showing raga Mohanam on a guitar fretboard" widths={[600, 1100, 1690]} sizes="(max-width:820px) 92vw, 760px" /><Image src={P["svara-pitch"]} alt="Svara Lens drawing the pitch of the same phrase over time" widths={[600, 1100]} sizes="(max-width:820px) 80vw, 560px" /></div>
-        </article>
-        <article class="proj kashi">
-          <div class="p-pics"><Image src={P["kashi-web"]} alt="Kashi Yatra website: 366 sacred places of Kashi" widths={[600, 1100, 1904]} sizes="(max-width:820px) 92vw, 700px" /><Image src={P["kashi-phone"]} alt="Kashi Yatra on a phone" widths={[300, 500]} sizes="230px" /></div>
-          <div class="p-text"><h2>Kashi Yatra</h2><p class="meta">Free pilgrim's guide to Varanasi, 2026</p>
-            <p>I visited 80 sacred places in Kashi in four days. This is the list I built to find them: 366 places, 298 of them named in the Kashi Khanda, with timed routes, directions and a tick box for each.</p>
-            <ul class="ticks"><li>Works offline on a phone, with no sign-up</li><li>Four day-by-day routes planned around temple hours</li><li>A video series on Instagram tells the stories behind them</li></ul>
-            <p class="links"><a class="btn" href="https://kashiyatralist.netlify.app/" target="_blank" rel="noopener">Open Kashi Yatra</a><a class="btn line" href="https://www.instagram.com/kashi.yatra.guide/" target="_blank" rel="noopener">Watch the series</a></p></div>
-        </article>
-        <h2 class="sub">Smaller ones</h2>
-        <div class="open">{FUN.map((o) => <article><div class="o-img"><Image src={P[o.img]} alt={o.alt} widths={[400, 700]} sizes="(max-width:820px) 80vw, 300px" /></div><h4>{o.name}</h4><p>{o.text}</p><p class="links">{o.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p></article>)}</div>
-      </div></section>
+<Base title="Outside work: Srikrishna S Kashyap" desc="Music, hobby projects and books: Svara Lens, Kashi Yatra, the album Hope in Harmony, and a shelf of books." path="/outside-work/">
+  <div class="ground"><section><div class="wrap off-top">
+    <div><h1>What I do when I'm not working.</h1><p>I play Indian classical and Western music on seven instruments, build apps for the fun of it, and read a lot.</p><p class="links"><a class="btn line" href="#music">Music</a><a class="btn line" href="#made">Hobby projects</a><a class="btn line" href="#books">Books</a><a href="/">Back to my work</a></p></div>
+    <div class="pile"><figure class="print"><Image src={P["ig-guitar"]} alt="Srikrishna playing electric guitar" width={330} /><figcaption>Electric guitar</figcaption></figure><figure class="print"><Image src={P["ig-sitar"]} alt="Srikrishna playing the sitar" width={326} /><figcaption>Raag Yaman, on sitar</figcaption></figure><figure class="print"><Image src={P["mridangam"]} alt={ALT["mridangam"]} width={600} /><figcaption>Mridangam</figcaption></figure></div>
+  </div></section></div>
 
-      <section id="music" class="music"><div class="wrap">
-        <div class="music-top">
-          <div><Head icon={Music} title="Music" /><p class="lede">I play Carnatic, Hindustani and Western music on seven instruments, and released my first album, Hope in Harmony, in 2023. Pluck a string to hear it.</p><Strings client:visible={{ rootMargin: "800px" }} /></div>
-          <div class="music-pics">{["mridangam", "award", "prize-classical", "prize-group", "prize-murthy"].map((k) => <button class="ph" data-zoom={big[k]} data-alt={ALT[k]}><Image src={P[k]} alt={ALT[k]} widths={[400, 800]} sizes="(max-width:900px) 92vw, 480px" /></button>)}</div>
-        </div>
-        <div class="videos">{VIDEOS.map(([id, t]) => <button class="yt" data-yt={id} data-ev="play_video" aria-label={`Play ${t}`}><span class="yt-img"><Image src={P[`yt-${id}`]} alt="" widths={[320, 480]} sizes="(max-width:820px) 46vw, 240px" /><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#1b1530" /><path d="M27 14v20l18-10z" fill="#fff" /></svg></span><span>{t}</span></button>)}</div>
-        <div class="insta">{INSTA.map(([k, t, u]) => <a href={u} {...ext(u)}><Image src={P[k]} alt="" widths={[330]} sizes="240px" /><span>{t}</span></a>)}</div>
-        <div class="music-more">
-          <div class="card"><h3>Hope in Harmony</h3><ul>{TRACKS.map(([t, k, id]) => <li><button class="track" data-yt={id} data-ev="play_track" aria-label={`Play ${t}`}><b>{t}</b><span>{k}</span></button></li>)}</ul><p class="links"><a href={LINKS.album} {...ext("http")}>Listen to the full album</a></p></div>
-          <div class="card"><h3>Seven instruments</h3><ul>{INSTRUMENTS.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
-          <div class="card"><h3>Tranquility Tuned</h3><p>My YouTube channel for original compositions, ambient music and covers. It also has Bhavageethe, a playlist of Kannada songs.</p><p class="links"><a href={LINKS.youtube} {...ext("http")}>Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLDMSNUaiwhBxbWa8KgAuLSZyFCem-HkmR" {...ext("http")}>Bhavageethe playlist</a><a href={LINKS.instagram} {...ext("http")}>Follow on Instagram</a></p></div>
-        </div>
-      </div></section>
+  <section id="music" class="sheet"><div class="wrap">
+    <div class="top-h"><h2>Seven instruments, one album</h2><div><p>Carnatic, Hindustani and Western. Pluck a string to hear it.</p></div></div>
+    <div class="two"><Strings client:visible={{ rootMargin: "800px" }} /><div class="mpics">{["mridangam", "award", "prize-classical", "prize-group", "prize-murthy"].map((k) => <button class="ph" data-zoom={big[k]} data-alt={ALT[k]}><Image src={P[k]} alt={ALT[k]} widths={[400, 800]} sizes="(max-width:900px) 46vw, 320px" /></button>)}</div></div>
+    <div class="vids">{VIDEOS.map(([id, t]) => <button class="yt" data-yt={id} data-ev="play_video" aria-label={`Play ${t}`}><span class="yt-img"><Image src={P[`yt-${id}`]} alt="" widths={[320, 480]} sizes="(max-width:820px) 46vw, 240px" /><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="9" fill="#17181c" /><path d="M27 14v20l18-10z" fill="#fff" /></svg></span><span>{t}</span></button>)}</div>
+    <div class="insta">{INSTA.map(([k, t, u]) => <a href={u} {...ext(u)}><Image src={P[k]} alt="" widths={[330]} sizes="240px" /><span>{t}</span></a>)}</div>
+    <div class="trio">
+      <div><h3>Hope in Harmony, 2023</h3><ul class="lines">{TRACKS.map(([t, k, id]) => <li><button class="track" data-yt={id} data-ev="play_track" aria-label={`Play ${t}`}><b>{t}</b><span>{k}</span></button></li>)}</ul><p class="links"><a href={LINKS.album} {...ext("http")}>Listen to the full album</a></p></div>
+      <div><h3>The instruments</h3><ul class="lines">{INSTRUMENTS.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+      <div><h3>Tranquility Tuned</h3><p>My YouTube channel for original compositions, ambient music and covers. It also has Bhavageethe, a playlist of Kannada songs.</p><p class="links"><a href={LINKS.youtube} {...ext("http")}>Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLDMSNUaiwhBxbWa8KgAuLSZyFCem-HkmR" {...ext("http")}>Bhavageethe playlist</a><a href={LINKS.instagram} {...ext("http")}>Follow on Instagram</a></p></div>
+    </div>
+  </div></section>
 
-      <section id="books" class="books plain"><div class="wrap"><Head icon={BookOpen} title="Bookshelf" sub="What I've read, what I'm reading and what's next." /><Shelf client:visible={{ rootMargin: "800px" }} /></div></section>
+  <section id="made"><div class="wrap">
+    <article class="made"><div><h2>Svara Lens</h2><p class="meta">Browser app for learning Indian classical music by ear, 2026</p><p>Give it a recording and it follows the melody, finds the key note, names the raga, and shows every note on a guitar, veena or violin neck. Then it teaches you the piece phrase by phrase and scores your playing.</p><ul class="pts"><li>Matches against 220 Carnatic and Hindustani ragas</li><li>Five instruments, each with its own tuning</li><li>All the audio work happens in your browser, so nothing is uploaded</li></ul><p class="links"><button class="btn" data-yt="gSKyEFNaucQ" data-ev="play_svara">Watch the demo</button><a class="btn line" href="/#contact" data-ev="contact_open_svara">Ask to try it</a></p></div>
+      <div class="pics2"><div class="win"><header>Svara Lens</header><Image src={P["svara-fret"]} alt="Svara Lens showing raga Mohanam on a guitar fretboard" widths={[600, 1100, 1690]} sizes="(max-width:1060px) 92vw, 760px" /></div><figure class="print"><Image src={P["svara-pitch"]} alt="Svara Lens drawing the pitch of the same phrase over time" widths={[400, 800]} sizes="360px" /><figcaption>The same phrase, as pitch</figcaption></figure></div></article>
+    <article class="made flip"><div class="pics2"><div class="win"><header>kashiyatralist.netlify.app</header><Image src={P["kashi-web"]} alt="Kashi Yatra website: 366 sacred places of Kashi" widths={[600, 1100, 1904]} sizes="(max-width:1060px) 92vw, 760px" /></div><figure class="print tall"><Image src={P["kashi-phone"]} alt="Kashi Yatra on a phone" widths={[300, 500]} sizes="200px" /><figcaption>On a phone</figcaption></figure></div>
+      <div><h2>Kashi Yatra</h2><p class="meta">Free pilgrim's guide to Varanasi, 2026</p><p>I visited 80 sacred places in Kashi in four days. This is the list I built to find them: 366 places, 298 of them named in the Kashi Khanda, with timed routes, directions and a tick box for each.</p><ul class="pts"><li>Works offline on a phone, with no sign-up</li><li>Four day-by-day routes planned around temple hours</li><li>A video series on Instagram tells the stories behind them</li></ul><p class="links"><a class="btn" href="https://kashiyatralist.netlify.app/" target="_blank" rel="noopener">Open Kashi Yatra</a><a class="btn line" href="https://www.instagram.com/kashi.yatra.guide/" target="_blank" rel="noopener">Watch the series</a></p></div></article>
+    <h3 class="sub">Smaller ones</h3>
+    <div class="small">{FUN.map((o) => <article><div class="pic"><Image src={P[o.img]} alt={o.alt} widths={[400, 700]} sizes="(max-width:820px) 92vw, 300px" /></div><h3>{o.name}</h3><p>{o.text}</p><p class="links">{o.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p></article>)}</div>
+  </div></section>
 
+  <section id="books" class="sheet"><div class="wrap"><div class="top-h"><h2>Bookshelf</h2><div><p>What I've read, what I'm reading and what's next.</p></div></div><Shelf client:visible={{ rootMargin: "800px" }} /></div></section>
 </Base>
