@@ -1,189 +1,158 @@
 ---
-import "../styles/global.css";
 import { Image } from "astro:assets";
-import font from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
-import workshop from "../assets/workshop.webp";
-import mridangam from "../assets/mridangam.webp";
-import Mark from "../components/Mark.astro";
-import SkyMap from "../components/SkyMap";
-import CreditFigure from "../components/CreditFigure";
-import VoiceFigure from "../components/VoiceFigure";
-import { Spectrum, Copper, Voltammogram, Pigments } from "../components/PaperFigures";
-import Track from "../components/Track";
-import Strings from "../components/Strings";
-import Shelf from "../components/Shelf";
-import { EMAIL, LINKS, PAPERS, CLIENTS } from "../data/content";
+import Base from "../layouts/Base.astro";
+import portrait from "../assets/portrait.png";
+import cmLogo from "../assets/credmatrix.svg?url";
+import CreditApp from "../components/CreditApp";
+import AgentRun from "../components/AgentRun";
+import Contact from "../components/Contact";
+import { EMAIL, LINKS, RESUME, ROLES, PROJECTS, PAPERS, STUDIES, EDUCATION, CERTS, OPEN, APPS, REPOS } from "../data/content";
+import { TEACHING, ALT } from "../data/teaching";
+import { P, big, ext } from "../data/photos";
 
-const title = "Srikrishna S Kashyap: AI products, engineering leadership, research";
-const desc = "I lead product and engineering for AI startups in New York and India, and publish research in machine learning, sensing and cosmology. Open to new projects.";
-const mail = `mailto:${EMAIL}?subject=${encodeURIComponent("A project for you")}`;
-const doi = (d: string) => `https://doi.org/${d}`;
+const title = "Srikrishna S Kashyap: AI product builder and part-time engineering lead";
+const desc = "I take AI products from idea to live. I build them myself or lead your engineers part time. Engineering lead at CredMatrix, Head of Product & Engineering at Savasana AI. Tell me about your project.";
 const ld = {
-  "@context": "https://schema.org", "@type": "Person", name: "Srikrishna S Kashyap", url: "https://skashyapsri.github.io/", email: EMAIL,
-  jobTitle: "Founder, Kashyap Tech", worksFor: { "@type": "Organization", name: "Kashyap Tech" },
-  alumniOf: ["Liverpool John Moores University", "IIIT Bangalore", "Vidyavardhaka College of Engineering"],
-  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
-  sameAs: [LINKS.linkedin, LINKS.github, LINKS.orcid, LINKS.youtube, LINKS.instagram],
+  "@context": "https://schema.org", "@type": "Person", name: "Srikrishna S Kashyap", url: "https://skashyapsri.github.io/", email: EMAIL, jobTitle: "Founder, Kashyap Tech",
+  worksFor: { "@type": "Organization", name: "Kashyap Tech" }, alumniOf: ["Liverpool John Moores University", "IIIT Bangalore", "Vidyavardhaka College of Engineering"],
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" }, sameAs: [LINKS.linkedin, LINKS.github, LINKS.orcid, LINKS.youtube, LINKS.instagram],
 };
+const GNSS = `px1125dp_init(&gnss);
+px1125dp_register_callback(
+  &gnss, PX1125DP_CB_GGA,
+  position_callback, NULL);
+
+void position_callback(
+  const px1125dp_gga_t *gga, …) {
+  printf("%.6f, %.6f",
+    gga->latitude_deg,
+    gga->longitude_deg);
+}`;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={desc} />
-    <link rel="canonical" href="https://skashyapsri.github.io/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f5f7f9" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://skashyapsri.github.io/" />
-    <meta property="og:title" content="Srikrishna S Kashyap" />
-    <meta property="og:description" content={desc} />
-    <meta property="og:image" content="https://skashyapsri.github.io/og.png" />
-    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    <noscript><style is:inline>[data-fig] *{opacity:1!important;stroke-dasharray:none!important;transform:none!important}</style></noscript>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <div class="wrap">
-        <a class="brand" href="#main"><Mark />Srikrishna S Kashyap</a>
-        <nav aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#hire">Hire me</a><a href="#background">Background</a></nav>
-        <a class="btn" href={mail}>Email me</a>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero wrap">
-        <h1>I build AI for decisions that have to be right.</h1>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="lead">I'm Srikrishna S Kashyap, founder of Kashyap Tech in Bengaluru and a published researcher. I lead product and engineering for startups in New York and India.</p>
-            <div class="actions"><a class="btn" href={mail}>Email me about a project</a><a class="textlink" href="#work">See current work</a></div>
-            <p class="now soft">Working with Savasana AI and CredMatrix. Open to new projects.</p>
-          </div>
-          <figure class="sky">
-            <SkyMap client:load />
-            <figcaption class="small soft">A simulated microwave sky, drawn live in your browser. Move across it to clear the noise. My CMBAnalysis paper is about reading the real one.</figcaption>
-          </figure>
+<Base title={title} desc={desc} path="/" ld={ld}>
+      <section class="hero"><div class="wrap">
+        <div class="hero-text">
+          <h1>I'll take your AI product from idea to live.</h1>
+          <p>I'm Srikrishna. I build it myself or lead your engineers part time. Right now I run engineering for CredMatrix, a credit platform in India, and product and engineering for Savasana AI in New York.</p>
+          <div class="acts"><a class="btn gold" href="#contact" data-need="0" data-ev="contact_open_hero">Tell me about your project</a><a class="btn line" href="#work">See my work</a><a class="dl" href={RESUME} download data-ev="resume_hero">Download my resume</a></div>
+          <p class="where">Based in Bengaluru. I work with teams in India and the United States.</p>
         </div>
-      </section>
-
-      <section id="work" class="wrap">
-        <div class="head"><h2>What I'm building now</h2><p class="lead soft">Two long-term clients. I run the engineering for both.</p></div>
-        <div class="work">
-          <article class="job">
-            <div class="job-copy">
-              <h3>CredMatrix</h3>
-              <p class="soft">Engineering lead since July 2025. India.</p>
-              <p>CredMatrix checks a company's finances before a business extends it credit. I've led engineering since the platform began.</p>
-              <ul>
-                <li>Reads financial statements, tax returns and registry filings</li>
-                <li>Scores risk with models a credit team can question</li>
-                <li>Watches whole portfolios, and researches a company with a source for every finding</li>
-              </ul>
-              <p><a href="https://credmatrix.ai">credmatrix.ai</a></p>
-            </div>
-            <figure><CreditFigure client:visible={{ rootMargin: "800px" }} /><figcaption class="fig-cap small soft">Pick a factor to see the document behind it. The company and figures are invented.</figcaption></figure>
-          </article>
-          <article class="job flip">
-            <div class="job-copy">
-              <h3>Savasana AI</h3>
-              <p class="soft">Head of Product &amp; Engineering, since 2023. New York.</p>
-              <p>Savasana AI builds generative AI for online creators: an assistant that writes in the creator's own voice and helps them keep up with their audience. I joined to lead engineering and now run product too.</p>
-              <ul>
-                <li>Retrieval and generation on open models such as LLaMA</li>
-                <li>More than 2 million requests served</li>
-                <li>Roadmap, experiments and releases across product and engineering</li>
-              </ul>
-            </div>
-            <figure><VoiceFigure client:visible={{ rootMargin: "800px" }} /><figcaption class="fig-cap small soft">The same announcement in three voices. Sample text, written for this page.</figcaption></figure>
-          </article>
+        <div class="hero-pic">
+          <Image class="me" src={portrait} alt="Srikrishna S Kashyap" width={402} loading="eager" fetchpriority="high" format="webp" quality={92} />
+          <div class="float f1" aria-hidden="true"><span>Credit score</span><b>76<small>/100</small></b><i><u></u></i><small>Low risk, safe to extend credit</small></div>
+          <div class="float f2" aria-hidden="true"><b>AI drafted 10 follow-ups</b><span>Nothing is sent until you approve</span><em>Approve</em></div>
         </div>
-        <div class="clients">
-          <h3>Earlier Kashyap Tech clients</h3>
-          <dl>{CLIENTS.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
-        </div>
-      </section>
+      </div></section>
 
-      <section id="research" class="research">
-        <div class="wrap">
-          <div class="head"><h2>Research</h2><p class="lead soft">Four papers on one problem: pulling a clear answer out of a noisy measurement. The drawings are schematic. The numbers come from the papers.</p></div>
-          <article class="feature">
-            <div class="wide"><Spectrum client:visible={{ rootMargin: "800px" }} /></div><div class="narrow"><Spectrum narrow client:visible={{ rootMargin: "800px" }} /></div>
-            <div class="feature-copy">
-              <div><h3>{PAPERS.cmb.title}</h3><p class="soft" style="margin-top:10px">Sole author. arXiv preprint, 2024.</p></div>
-              <div>
-                <p>An open-source Python framework that estimates cosmological parameters from Planck satellite data. Running the sampling in parallel cuts analysis time by up to 75% compared with a serial run.</p>
-                <p class="links"><a href={PAPERS.cmb.url}>Read on arXiv</a><a href={PAPERS.cmb.code}>View the code</a></p>
-              </div>
-            </div>
-          </article>
-          <div class="papers">
-            <article class="paper"><Copper client:visible={{ rootMargin: "800px" }} /><h3>{PAPERS.copper.title}</h3><p>A portable optical sensor for copper in drinking water. We compared 30 regression models on 97 samples. The best, Extra Trees, reached a mean R² of 0.9998.</p><div><p class="small soft">Co-author. International Journal of Environmental Analytical Chemistry, 2026.</p><p class="links"><a href={doi(PAPERS.copper.doi)}>Read the copper paper</a></p></div></article>
-            <article class="paper"><Voltammogram client:visible={{ rootMargin: "800px" }} /><h3>{PAPERS.lead.title}</h3><p>A low-cost device that measures lead in water on site, with a touchscreen and no lab bench. Its response is almost perfectly linear, with an R² of 0.9999.</p><div><p class="small soft">Co-author. IEEE CISCON, 2026.</p><p class="links"><a href={doi(PAPERS.lead.doi)}>Read the lead paper</a></p></div></article>
-            <article class="paper"><Pigments client:visible={{ rootMargin: "800px" }} /><h3>{PAPERS.olive.title}</h3><p>Separates the pigments in extra virgin olive oil from one absorption spectrum. Every method rebuilt the spectrum with an R² above 0.99.</p><div><p class="small soft">First author. Springer CCIS, 2026. Presented at MIND 2024.</p><p class="links"><a href={doi(PAPERS.olive.doi)}>Read the olive oil paper</a></p></div></article>
-          </div>
-          <div class="also">
-            <div><h3>Master's dissertation</h3><p class="soft">Forecasting solar irradiance from NASA satellite data with an adversarial sparse transformer, at Liverpool John Moores University.</p></div>
-            <div><h3>Best Paper, ICST 2025</h3><p class="soft">Co-author of a study on early autism detection from survey data, presented at the International Conclave on Sustainable Technologies.</p></div>
-          </div>
-        </div>
-      </section>
+      <section class="facts"><ul class="wrap">
+        <li><b>10,000+</b><span>companies analysed on CredMatrix, by <a href="https://credmatrix.ai" {...ext("http")}>its own count</a></span></li>
+        <li><b>2M+</b><span>requests served by the AI platform I lead in New York</span></li>
+        <li><b>1,000+</b><span>students reached by my training company</span></li>
+        <li><b>6</b><span>research papers, 4 of them on arXiv, IEEE, Springer and Taylor &amp; Francis</span></li>
+      </ul></section>
 
-      <section id="hire" class="wrap">
+      <section id="work" class="case"><div class="wrap">
+        <div class="case-head"><div><h2>CredMatrix</h2><p class="meta">Engineering lead since July 2025</p></div>
+          <p class="lede">Indian companies sell to each other on credit, often on gut feel. CredMatrix tells a credit team whether to extend it, how much, and why. I lead the engineering behind it.</p></div>
+        <CreditApp logo={cmLogo} client:load />
+        <p class="cap">Try the tabs. This is a miniature of the product, with invented companies and figures.</p>
+        <div class="built">
+          <div><h3>Reports from four kinds of input</h3><p>Pull filings straight from the company registry, upload an Excel file, type the figures in, or combine filings with newer accounts. Each ends in a score, a recommended limit and a PDF.</p></div>
+          <div><h3>A model for each sector</h3><p>Manufacturing, trading, agriculture and engineering contractors fail in different ways, so each is scored on its own financial, business, compliance and banking measures.</p></div>
+          <div><h3>Background checks you can trace</h3><p>AI reads public records and the web, then drops anything about a different company with a similar name. Every finding keeps a link to its source.</p></div>
+          <div><h3>Tax data with consent</h3><p>The business being checked approves access to its own GST and income tax returns, through a secure link.</p></div>
+        </div>
+        <p class="stack"><b>Built with</b> Next.js, TypeScript, Postgres, Python, FastAPI, and queued jobs on AWS Lambda.</p>
+      </div></section>
+
+      <section class="case green"><div class="wrap split">
+        <div>
+          <h2>Savasana AI</h2><p class="meta">Head of Product &amp; Engineering, with the company since 2023</p>
+          <p class="lede">An AI workspace where a team and its assistant work on the same data. People connect their accounts, ask questions in plain words, and let the assistant do the work they approve.</p>
+          <h3>What I've built there</h3>
+          <ul class="ticks">
+            <li><b>The first agent mode.</b> The assistant plans, uses tools and checks its answer against the data.</li>
+            <li><b>Human approval.</b> Anything that changes data waits for a person to say yes, then carries on.</li>
+            <li><b>Memory and projects.</b> It remembers what matters and searches the files you give it.</li>
+            <li><b>Answers that survive a dropped connection.</b> Close the tab, come back, and the reply is still there.</li>
+            <li><b>Billing.</b> Quotes, plan changes, renewals and invoices, tested against more than 100 scenarios.</li>
+            <li><b>Quality tests.</b> A recorded set of questions that blocks a release if answers get worse.</li>
+          </ul>
+        </div>
+        <div><AgentRun client:load /><p class="cap">Try approving or denying. Recreated for this page with invented data.</p></div>
+      </div></section>
+
+      <section id="hire" class="hire"><div class="wrap">
+        <h2>What people hire me for</h2>
         <div class="offers">
-          <figure class="photo"><Image src={workshop} alt="Srikrishna explaining a slide on workshop approach to a class in Mysuru." widths={[480, 800, 1130]} sizes="(max-width:900px) 92vw, 38vw" /><figcaption class="fig-cap small soft">Teaching retrieval systems in Mysuru, April 2025.</figcaption></figure>
-          <div>
-            <h2>Three ways to work with me</h2>
-            <div class="offer-list">
-              <div class="offer"><h3>Lead your engineering part time</h3><p>For a startup that needs a head of engineering before it can hire one. I take on architecture, hiring, code review and releases, working inside your team.</p></div>
-              <div class="offer"><h3>Take an AI product to production</h3><p>Document reading, retrieval, scoring or assistants. You get working software in your own repository, tested on your own data.</p></div>
-              <div class="offer"><h3>Solve a hard data problem</h3><p>Forecasting, sensor calibration or risk models. You get the method, the code and a write-up your experts can check.</p></div>
-            </div>
-            <a class="btn" href={mail}>Email me about a project</a>
-          </div>
+          <div><h3>Take an AI product to production</h3><p>Assistants, document reading, search and scoring. You get working software in your own repository, tested on your own data.</p><a href="#contact" data-need="0" data-ev="contact_open_product">Email me about a product</a></div>
+          <div><h3>Lead your engineering part time</h3><p>For a startup that needs a head of engineering before it can hire one. Architecture, hiring, code review and releases, from inside your team. I've led a team of eight across client projects.</p><a href="#contact" data-need="1" data-ev="contact_open_lead">Email me about leading a team</a></div>
+          <div><h3>Solve a hard data problem</h3><p>Forecasting, sensor calibration or risk models. You get the method, the code and a write-up your own experts can check.</p><a href="#contact" data-need="2" data-ev="contact_open_data">Email me about a data problem</a></div>
         </div>
-      </section>
+      </div></section>
 
-      <section id="background" class="wrap" style="padding-top:0">
-        <div class="head"><h2>Ten years, mostly as the technical lead</h2></div>
-        <div class="key small"><span><i style="background:var(--blue)"></i>Current</span><span><i style="background:#9db3cd"></i>Past</span><span><i style="background:var(--glow)"></i>Study</span></div>
-        <Track client:visible={{ rootMargin: "800px" }} />
-        <div class="teach">
-          <div><h3>Space, first</h3><p>In early 2017 I was a trainee at the ISRO Satellite Centre, where I built a generator for profile orbit target files. I finished that project on 4 February. Eleven days later, ISRO launched 104 satellites on one rocket.</p></div>
-          <div><h3>Teaching</h3><p>I've run workshops on cloud RAG and the mathematics of machine learning at Vidyavardhaka College of Engineering, headed the AI wing of its Google Developer Student Club, and mentored teams at NASA Space Apps in 2017.</p></div>
+      <section class="past"><div class="wrap">
+        <h2>Earlier products</h2>
+        <div class="shots">
+          <figure class="w3"><div class="shot dark"><Image src={P["weddingvia"]} alt="Screens from the WeddingVia mobile app" widths={[500, 900, 1216]} sizes="(max-width:700px) 92vw, 620px" /></div><figcaption><b>WeddingVia.com</b> CTO, 2019 to 2020. Matrimony app and website, with the backend rebuilt as microservices.</figcaption></figure>
+          <figure class="w3"><div class="shot dark"><Image src={P["northloop"]} alt="North Loop business banking screens: document upload, mutual funds and bank linking" widths={[500, 900, 1420]} sizes="(max-width:700px) 92vw, 620px" /></div><figcaption><b>North Loop Technologies</b> Full-stack engineer, Dec 2020 to Mar 2021. Corporate banking: ICICI's API suite, a mutual fund platform, expense and cash flow tools, and Razorpay and Cashfree payments. Over ₹50 crore in transactions.</figcaption></figure>
+          <figure class="w2"><div class="shot sky"><Image class="phone" src={P["driveguard"]} alt="DriveGuard app showing a driving score of 70 percent" widths={[280, 560]} sizes="260px" /></div><figcaption><b>DriveGuard Intelligence</b> Founder, 2024 to 2026. Scores driving from phone and vehicle data for motor insurers.</figcaption></figure>
+          <figure class="w2"><div class="shot fill"><Image src={P["mig-billboard"]} alt={ALT["mig-billboard"]} widths={[400, 800]} sizes="(max-width:700px) 92vw, 410px" /></div><figcaption><b>AdverSize</b> Co-founder and CTO, 2017 to 2019. Billboard marketplace. MiG's <a href="https://www.media4growth.com/showcase/campaigns/migs-ooh-route-to-promote-fighter-planes-3568-53043" {...ext("http")}>Aero India 2019 campaign</a> ran through it, on the city's biggest hoarding.</figcaption></figure>
+          <figure class="w2"><div class="shot dark"><Image src={P["retailor"]} alt="Retailor screens: coupon setup and payment" widths={[500, 900]} sizes="(max-width:700px) 92vw, 410px" /></div><figcaption><b>Retailor</b> B2B retail on web and mobile: coupons, cashback and payments.</figcaption></figure>
         </div>
-      </section>
+        <h3 class="sub">More Kashyap Tech clients</h3>
+        <div class="clients">{PROJECTS.map((p) => <details name="client"><summary><b>{p.name}</b><span>{p.line}</span></summary><div class="more"><p class="meta">{p.role}, {p.when}</p><ul>{p.points.map((x) => <li>{x}</li>)}</ul><p class="figs">{p.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p><p class="tags">{p.tags.join(", ")}</p></div></details>)}</div>
+      </div></section>
 
-      <section class="off">
-        <div class="wrap">
-          <div class="music">
-            <div>
-              <h2>Seven instruments</h2>
-              <p class="lead" style="margin-top:18px">I've played piano since 2008 and picked up six more since. Pluck a string: each one is a note of the scale, from Sa to Ni.</p>
-              <Strings client:visible={{ rootMargin: "800px" }} />
-              <p class="links" style="margin-top:20px"><a href={LINKS.album}>Hear my album, Hope in Harmony</a><a href={LINKS.youtube}>YouTube</a><a href={LINKS.instagram}>Instagram</a></p>
-            </div>
-            <figure class="photo"><Image src={mridangam} alt="Srikrishna seated on stage, playing the mridangam." widths={[480, 800, 1000]} sizes="(max-width:900px) 92vw, 38vw" /><figcaption class="fig-cap small">On the mridangam, a South Indian drum.</figcaption></figure>
-          </div>
-          <div class="shelf"><h3>Books I've read, drawn as thick as they are long</h3><Shelf client:visible={{ rootMargin: "800px" }} /></div>
+      <section class="ask"><div class="wrap"><h2>Have something like this to build?</h2><a class="btn" href="#contact" data-need="0" data-ev="contact_open_midpage">Tell me about your project</a></div></section>
+
+      <section id="projects" class="own"><div class="wrap">
+        <h2>Projects</h2><p class="lede">Tools for science, industry and farming, and the code I share.</p>
+        <h3 class="sub">Small apps</h3>
+        <div class="open two">{APPS.map((o) => <article><div class="o-img"><Image src={P[o.img]} alt={o.alt} widths={[400, 700]} sizes="(max-width:820px) 80vw, 300px" /></div><h4>{o.name}</h4><p>{o.text}</p>{o.link && <p class="links"><a href={o.link} {...ext("http")}>Open it</a></p>}</article>)}</div>
+        <h3 class="sub">Open source</h3>
+        <div class="open two">
+          <article><pre aria-hidden="true"><code>{GNSS}</code></pre><h4>px1125dp_gnss</h4><p class="meta">C, for ESP32 and STM32</p><p>Library for a positioning chip accurate to under a metre, which keeps tracking when the satellite signal drops.</p><p class="links"><a href="https://github.com/skashyapsri/px1125dp_gnss" target="_blank" rel="noopener">Code</a></p></article>
+          {OPEN.map((o) => <article><div class={`o-img ${o.img}`}><Image src={P[o.img]} alt={o.alt} widths={[400, 700]} sizes="(max-width:820px) 92vw, 300px" /></div><h4>{o.name}</h4><p class="meta">{o.by}</p><p>{o.text}</p><p class="links">{o.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p></article>)}
         </div>
-      </section>
-    </main>
+        <div class="repos">{REPOS.map(([g, list]) => <div><h4>{g}</h4><ul>{list.map(([n, d, u]) => <li><a href={u} {...ext(u)}>{n}</a><span>{d}</span></li>)}</ul></div>)}</div>
+        <p class="stack"><a href={LINKS.github} {...ext("http")}>See everything on GitHub</a></p>
+      </div></section>
 
-    <footer class="contact" id="contact">
-      <div class="contact-sky" aria-hidden="true"><SkyMap client:visible={{ rootMargin: "800px" }} /></div>
-      <div class="wrap" style="padding-top:clamp(72px,10vw,150px)">
-        <h2>Tell me what you're building.</h2>
-        <p class="lead">A few lines are enough: the problem, where it stands, and when you need it.</p>
-        <a class="btn hot" href={mail}>{EMAIL}</a>
-        <p class="links"><a href={LINKS.linkedin}>LinkedIn</a><a href={LINKS.github}>GitHub</a><a href={LINKS.orcid}>ORCID</a><span class="small">Bengaluru, India</span></p>
-      </div>
-    </footer>
-  </body>
-</html>
+      <section id="career" class="career"><div class="wrap">
+        <h2>Career</h2><p class="lede">Newest first. The first four are current: two clients and the two companies I run. Open any row for details, or <a href={RESUME} download data-ev="resume_career">download my resume (PDF)</a>.</p>
+        <div class="rows">{ROLES.map((r, i) => <details open={i < 2}><summary><span class="when">{r.when}</span><span class="who"><b>{r.org}</b><span>{r.title}, {r.place}</span></span><span class="what">{r.line}</span></summary>
+          <div class="more"><ul>{r.points.map((x) => <li>{x}</li>)}</ul><div>{r.figs && <p class="figs">{r.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p>}<p class="tags">{r.tags.join(", ")}</p>{r.links && <p class="links">{r.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p>}</div></div></details>)}</div>
+        <div class="strip">{["gbwa-pitch", "mig-road", "print-floor", "hackathon"].map((k) => <button class="ph" data-zoom={big[k]} data-alt={ALT[k]}><Image src={P[k]} alt={ALT[k]} widths={[320, 640]} sizes="(max-width:700px) 66vw, 300px" /><span>{ALT[k]}</span></button>)}</div>
+        <div class="edu"><h3 class="sub">Education</h3><ul>{EDUCATION.map(([y, s, d]) => <li><span>{y}</span><b>{s}</b><span>{d}</span></li>)}</ul></div>
+      </div></section>
+
+      <section id="research" class="research"><div class="wrap">
+        <h2>Research</h2><p class="lede">I use statistics and machine learning to pull clear answers out of noisy measurements, from drinking water to the oldest light in the universe.</p>
+        <div class="papers">{PAPERS.map((p) => <article><p class="kind"><b>{p.kind}</b> {p.by}, {p.year}</p><h3>{p.title}</h3><p class="venue">{p.venue}</p><p>{p.text}</p>{p.links.length > 0 && <p class="links">{p.links.map(([t, u]) => <a href={u} {...ext(u)}>{t}</a>)}</p>}</article>)}</div>
+        <h3 class="sub">Other research and projects</h3>
+        <ul class="studies">{STUDIES.map(([t, w, d]) => <li><b>{t}</b><span>{w}</span><p>{d}</p></li>)}</ul>
+        <p class="stack"><b>Methods I work with</b> MCMC, BAMBI and nested sampling, spectroscopy, time-series forecasting, and parallel computing. Profile on <a href={LINKS.orcid} {...ext("http")}>ORCID</a>.</p>
+      </div></section>
+
+      <section id="teaching" class="teaching"><div class="wrap">
+        <h2>Teaching</h2><p class="lede">I've taught and mentored since 2017, from first-year students to a NASA hackathon.</p>
+        {TEACHING.map((t) => <article class="teach">
+          <div><h3>{t.title}</h3><p class="meta">{t.at}, {t.when}</p><p>{t.line}</p><p class="figs">{t.figs.map(([n, l]) => <span><b>{n}</b> {l}</span>)}</p></div>
+          <div class={`pics n${t.photos.length}`}>{t.photos.map((k) => <button class="ph" data-zoom={big[k]} data-alt={ALT[k]}><Image src={P[k]} alt={ALT[k]} widths={[320, 700]} sizes="(max-width:700px) 60vw, 420px" /></button>)}</div>
+        </article>)}
+        <p class="stack"><a href="#contact" data-need="3" data-ev="contact_open_talk">Email me about a workshop or talk</a></p>
+      </div></section>
+
+      <section class="certs"><div class="wrap">
+        <h2>Certifications</h2>
+        <div class="cert-cols">{CERTS.map(([g, list]) => <details open><summary>{g} <span>{list.length}</span></summary><ul>{list.map(([t, by, y, proof]) => { const u = proof && (proof.startsWith("http") ? proof : `/docs/${proof}.pdf`); return <li>{u ? <a href={u} target="_blank" rel="noopener">{t}</a> : <b>{t}</b>}<span>{[by, y].filter(Boolean).join(", ")}</span></li>; })}</ul></details>)}</div>
+      </div></section>
+
+      <section class="beyond"><div class="wrap">
+        <div><h2>Outside work</h2><p class="lede">I play seven instruments, released an album, and build things for the fun of it: an app that names the raga you're playing, and a guide to 366 sacred places in Varanasi.</p><a class="btn" href="/outside-work/">See my hobby projects and music</a></div>
+        <a class="b-pics" href="/outside-work/" tabindex="-1" aria-hidden="true"><Image src={P["svara-fret"]} alt="" widths={[500, 900]} sizes="(max-width:820px) 60vw, 420px" /><Image src={P["ig-guitar"]} alt="" width={320} /><Image src={P["kashi-phone"]} alt="" widths={[260, 400]} sizes="200px" /></a>
+      </div></section>
+
+      <section id="contact" class="contact"><div class="wrap"><h2>Tell me what you're building</h2><p class="lede">A few lines are enough. Write them here and send with whatever you use for email.</p><Contact client:load /></div></section>
+</Base>

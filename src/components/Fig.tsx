@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { useInView, useReducedMotion, type Transition } from "motion/react";
 
 export const EASE = [0.22, 0.8, 0.24, 1] as const;
@@ -10,8 +10,4 @@ export function useFigure(amount = 0.35) {
   const reduce = useReducedMotion() ?? false;
   const t = (duration: number, delay = 0): Transition => (reduce ? { duration: 0 } : { duration, delay, ease: EASE });
   return { ref, on, reduce, t };
-}
-
-export function Frame({ innerRef, className, children }: { innerRef: React.Ref<HTMLDivElement>; className?: string; children: ReactNode }) {
-  return <div ref={innerRef} data-fig className={className}>{children}</div>;
 }

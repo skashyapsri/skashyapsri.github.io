@@ -3,6 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 npx astro build
+rm -rf dist/resume # only the PDF is public
 TREE=$(GIT_INDEX_FILE="$(mktemp -u)" sh -c 'git --work-tree=dist add -A -f . && git write-tree')
 git fetch -q origin gh-pages
 COMMIT=$(git commit-tree "$TREE" -p origin/gh-pages -m "${1:-Publish site}")

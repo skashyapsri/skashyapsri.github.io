@@ -1,0 +1,42 @@
+---
+import font from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import { EMAIL, LINKS, ROLES, PAPERS, EDUCATION } from "../data/content";
+// scripts/resume.mjs prints this page to the PDF people download.
+const main = ROLES.filter((r) => !["ISRO, ISTRAC and Dvizira", "Yubaris"].includes(r.org)), early = ROLES.filter((r) => !main.includes(r));
+const date = (w: string) => w.replace(" to now", " - Present").replace(" to ", " - ");
+const bare = (u: string) => u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+const skills = [
+  ["AI", "Large language models (LLM), AI agents, retrieval-augmented generation (RAG), evaluation, machine learning, TensorFlow, forecasting, computer vision"],
+  ["Engineering", "TypeScript, Next.js, React, Node.js, Python, FastAPI, Postgres, MongoDB"],
+  ["Cloud", "AWS Lambda, SQS, API Gateway, Cognito, CloudFormation, CloudWatch, Apache Airflow, serverless and microservices"],
+  ["Leadership", "Team building, architecture, hiring, code review, product direction, client delivery"],
+];
+const clients = [["North Loop Technologies", "corporate banking on ICICI's API suite, with a mutual fund platform and payments; over ₹50 crore in transactions"], ["BlueQueue", "early GPT-3 product for step-by-step plans and product recommendations"], ["Digivaxc", "US digital health wallet that shows vaccine and test records by QR code"], ["CoachList", "sports and fitness coaching marketplace on serverless AWS"], ["Innade", "complete first version, built as the only engineer"]];
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Srikrishna S Kashyap - Resume</title>
+<style is:global>
+  @font-face{font-family:Archivo;src:url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
+  @page{size:A4;margin:11mm 14mm}*{box-sizing:border-box;margin:0;padding:0}body{font:400 9.3pt/1.4 Archivo,Arial,sans-serif;color:#101614;font-variant-ligatures:none;print-color-adjust:exact;-webkit-print-color-adjust:exact;max-width:182mm;margin:auto}a{color:inherit;text-decoration:none}
+  header{background:#0e4b3a;color:#fff;border-radius:3mm;padding:5.5mm 6.5mm 5mm}h1{font-size:25pt;font-stretch:112%;font-weight:780;letter-spacing:-.02em;line-height:1.1}.role{font-size:11.5pt;font-weight:650;color:#ffb800;margin:.8mm 0 2mm}.contact{font-size:7.9pt;white-space:nowrap}
+  h2{font-size:11.5pt;font-weight:760;font-stretch:110%;color:#0e4b3a;border-bottom:1.4pt solid #ffb800;padding-bottom:.8mm;margin:3.9mm 0 1.7mm;break-after:avoid}
+  article{margin-bottom:2.2mm;break-inside:avoid}.h{display:flex;justify-content:space-between;gap:6mm}.h b{font-size:10.4pt;font-weight:720}.h span:last-child{white-space:nowrap;color:#3b4541}.sum{color:#3b4541}ul{padding-left:4mm}li{margin-top:.5mm}li::marker{color:#c98f00}.h .t{color:#0e4b3a;font-weight:620}.p li{margin-top:.8mm;break-inside:avoid}
+</style><link rel="preload" href={font} as="font" type="font/woff2" crossorigin /></head>
+<body>
+  <header><h1>Srikrishna S Kashyap</h1>
+  <p class="role">AI product builder and engineering lead</p>
+  <p class="contact">Bengaluru, India | <a href={`mailto:${EMAIL}`}>{EMAIL}</a> | <a href="https://skashyapsri.github.io/">skashyapsri.github.io</a> | <a href={LINKS.linkedin}>{bare(LINKS.linkedin)}</a> | <a href={LINKS.github}>{bare(LINKS.github)}</a></p></header>
+  <h2>Summary</h2>
+  <p>I take AI products from idea to live, by building them myself or leading the engineers who do. I run engineering for a credit assessment platform in India, and product and engineering for an AI workspace in New York. I have founded a telematics startup, co-founded an advertising marketplace, served as CTO of a matrimony platform, and led a team of 8 engineers across client projects. I also publish research in machine learning and sensing.</p>
+  <h2>Work Experience</h2>
+  {main.map((r, i) => <article><div class="h"><span><b>{r.org}</b>, <span class="t">{r.title}</span></span><span>{date(r.when)}</span></div><p class="sum">{r.line.replace("My consultancy. Custom", "Consultancy: custom")} {r.place}.</p><ul>{r.points.slice(0, r.org.startsWith("Abiyaan") ? 1 : i < 2 ? 4 : 3).map((x) => <li>{x}</li>)}{r.org === "Savasana AI" && <li>The platform has served over 2 million requests</li>}</ul></article>)}
+  <article><div class="h"><span><b>Earlier roles</b></span><span>Aug 2016 - Jul 2017</span></div><ul>{early.map((r) => <li>{r.org}, {r.title.toLowerCase()}: {r.line.replace("My first job: b", "B")}</li>)}</ul></article>
+  <h2>Selected Projects (Kashyap Tech clients)</h2>
+  <ul>{clients.map(([n, d]) => <li><b>{n}</b>: {d}</li>)}</ul>
+  <h2>Skills</h2>
+  <ul>{skills.map(([n, d]) => <li><b>{n}</b>: {d}</li>)}</ul>
+  <h2>Education</h2>
+  <ul>{EDUCATION.slice(0, 3).map(([y, s, d]) => <li><b>{d}</b>, {s}, {y}</li>)}</ul>
+  <h2>Publications</h2>
+  <ul class="p">{PAPERS.map((p) => <li><b>{p.title}</b>. {p.venue}. {p.kind}, {p.by.toLowerCase()}, {p.year}.</li>)}</ul>
+</body></html>

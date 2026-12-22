@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+import font from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import Mark from "../components/Mark.astro";
+import { LINKS, RESUME } from "../data/content";
+import { ext } from "../data/photos";
+
+interface Props { title: string; desc: string; path: string; ld?: object }
+const { title, desc, path, ld } = Astro.props;
+const url = `https://skashyapsri.github.io${path}`;
+const nav = [["Work", "/#work"], ["Projects", "/#projects"], ["Career", "/#career"], ["Research", "/#research"], ["Teaching", "/#teaching"], ["Outside work", "/outside-work/"]];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} />
+    <meta property="og:url" content={url} /><meta property="og:image" content="https://skashyapsri.github.io/og.png" /><meta name="twitter:card" content="summary_large_image" />
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-NZZYEZDNPF"></script>
+    <script is:inline>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-NZZYEZDNPF");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top"><div class="wrap">
+      <a class="brand" href="/"><Mark size={38} /><span>Srikrishna S Kashyap</span></a>
+      <nav aria-label="Sections">{nav.map(([n, u]) => <a href={u} aria-current={u === path ? "page" : undefined}>{n}</a>)}</nav>
+      <a class="btn" href="/#contact" data-ev="contact_open_header">Email me</a>
+    </div></header>
+
+    <main id="main">
+      <slot />
+    </main>
+    <footer><div class="wrap"><span>Srikrishna S Kashyap, Bengaluru, India</span><nav aria-label="Profiles"><a href={RESUME} download data-ev="resume_footer">Resume (PDF)</a><a href={LINKS.linkedin} {...ext("http")}>LinkedIn</a><a href={LINKS.github} {...ext("http")}>GitHub</a><a href={LINKS.orcid} {...ext("http")}>ORCID</a><a href={LINKS.youtube} {...ext("http")}>YouTube</a><a href={LINKS.instagram} {...ext("http")}>Instagram</a></nav></div></footer>
+
+    <dialog id="zoom" aria-label="Photo or video"><div id="zoom-body"></div><form method="dialog"><button class="btn gold">Close</button></form></dialog>
+    <script>
+      const zoom = document.getElementById("zoom") as HTMLDialogElement, body = document.getElementById("zoom-body")!;
+      const track = (name: string, p: object) => (window as any).gtag?.("event", name, p);
+      zoom.addEventListener("click", (e) => { if (e.target === zoom) zoom.close(); });
+      zoom.addEventListener("close", () => body.replaceChildren());
+      document.addEventListener("click", (e) => {
+        const el = e.target as Element;
+        const ph = el.closest<HTMLElement>("[data-zoom]"), yt = el.closest<HTMLElement>("[data-yt]"), ev = el.closest<HTMLElement>("[data-ev]"), a = el.closest<HTMLAnchorElement>("a[href]");
+        if (ph) { const img = new Image(); img.src = ph.dataset.zoom!; img.alt = ph.dataset.alt!; body.replaceChildren(img); zoom.showModal(); }
+        if (yt) { const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1`; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = yt.getAttribute("aria-label") ?? "Video"; body.replaceChildren(f); zoom.showModal(); }
+        if (ev) track(ev.dataset.ev!, { label: ev.textContent?.trim().slice(0, 80) });
+        else if (a?.host && a.host !== location.host) track("outbound_link", { url: a.href });
+      });
+      if (matchMedia("(max-width:820px)").matches) document.querySelectorAll<HTMLDetailsElement>(".cert-cols details,.rows details").forEach((d) => (d.open = false));
+      document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => d.open && track("open_details", { label: d.querySelector("b,summary")?.textContent?.slice(0, 80) })));
+    </script>
+  </body>
+</html>

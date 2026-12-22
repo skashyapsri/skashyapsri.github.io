@@ -57,7 +57,7 @@ export default function Strings() {
           <button onClick={() => play(i)} onPointerEnter={(e) => e.pointerType === "mouse" && swing(i)}>
             <span>{s.name}</span>
             <svg viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true">
-              <path ref={(el) => { paths.current[i] = el; }} d="M0 26Q300 26 600 26" fill="none" stroke="#0b1a30" strokeWidth={4.6 - i * 0.5} vectorEffect="non-scaling-stroke" />
+              <path ref={(el) => { paths.current[i] = el; }} d="M0 26Q300 26 600 26" fill="none" stroke="#101614" strokeWidth={4.6 - i * 0.5} vectorEffect="non-scaling-stroke" />
             </svg>
           </button>
         </li>
